@@ -341,24 +341,22 @@ for lake in metadata:
 
 
     # Satellite data
-    prevent_water_quality = "flags" in lake and lake["flags"][0] == "austrian"
     if key in satellite:
         add = True
         satellite_data = []
-        layers["layers"].extend(func.satellite_layers(lake["key"], satellite[key], srd, prevent_water_quality))
+        layers["layers"].extend(func.satellite_layers(lake["key"], satellite[key], srd))
         for sat in satellite_metadata:
-            if not prevent_water_quality or sat["parameter"] == "temperature":
-                sm = []
-                for source in sat["sources"]:
-                    if source["satellite"] in satellite[key] and source["parameter"] in satellite[key][source["satellite"]]:
-                        sm.append(source["link"].replace("#key#", key))
-                        if source["satellite"] not in satellites:
-                            satellites.append(source["satellite"])
-                if len(sm) > 0:
-                    temp = sat.copy()
-                    temp["key"] = key
-                    temp["metadata"] = sm
-                    satellite_data.append(temp)
+            sm = []
+            for source in sat["sources"]:
+                if source["satellite"] in satellite[key] and source["parameter"] in satellite[key][source["satellite"]]:
+                    sm.append(source["link"].replace("#key#", key))
+                    if source["satellite"] not in satellites:
+                        satellites.append(source["satellite"])
+            if len(sm) > 0:
+                temp = sat.copy()
+                temp["key"] = key
+                temp["metadata"] = sm
+                satellite_data.append(temp)
         if len(satellite_data) > 0:
             home["filters"].append("satellite")
             data["satellite"] = satellite_data

@@ -448,9 +448,9 @@ def temperature_layers(key):
         }
     ]
 
-def satellite_layers(key, sd, srd, prevent_water_quality):
+def satellite_layers(key, sd, srd):
     layers = []
-    if "sentinel3" in sd and "chla" in sd["sentinel3"] and not prevent_water_quality:
+    if "sentinel3" in sd and "chla" in sd["sentinel3"]:
         layer = {
                 "id": "satellite_chlorophyll",
                 "type": "satellite",
@@ -495,7 +495,7 @@ def satellite_layers(key, sd, srd, prevent_water_quality):
             }
         )
         layers.append(layer)
-    if (("sentinel3" in sd and "Zsd_lee" in sd["sentinel3"]) or ("sentinel2" in sd and "Z490" in sd["sentinel2"])) and not prevent_water_quality:
+    if (("sentinel3" in sd and "Zsd_lee" in sd["sentinel3"]) or ("sentinel2" in sd and "Z490" in sd["sentinel2"])):
         layer = {
           "id": "satellite_secchi",
           "type": "satellite",
@@ -549,7 +549,7 @@ def satellite_layers(key, sd, srd, prevent_water_quality):
             )
         layers.append(layer)
 
-    if (("sentinel3" in sd and "tsm_binding754" in sd["sentinel3"]) or ("sentinel2" in sd and "tsm_dogliotti665" in sd["sentinel2"])) and not prevent_water_quality:
+    if (("sentinel3" in sd and "tsm_binding754" in sd["sentinel3"]) or ("sentinel2" in sd and "tsm_dogliotti665" in sd["sentinel2"])):
         layer = {
           "id": "satellite_turbidity",
           "type": "satellite",
@@ -603,7 +603,7 @@ def satellite_layers(key, sd, srd, prevent_water_quality):
             )
         layers.append(layer)
 
-    if (("sentinel3" in sd and "forel_ule" in sd["sentinel3"]) or ("sentinel2" in sd and "forel_ule" in sd["sentinel2"])) and not prevent_water_quality:
+    if (("sentinel3" in sd and "forel_ule" in sd["sentinel3"]) or ("sentinel2" in sd and "forel_ule" in sd["sentinel2"])):
         layer = {
           "id": "satellite_forelule",
           "type": "satellite",
