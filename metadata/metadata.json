@@ -3270,10 +3270,7 @@
         "mixing_regime": "NA",
         "geothermal_flux": 0.12,
         "trophic_state": "NA",
-        "datalakes_id": 201,
-        "webcams": [
-            1655388228
-        ]
+        "datalakes_id": 201
     },
     {
         "key": "pernisko",
@@ -3298,7 +3295,8 @@
         "residence_time": "NA",
         "mixing_regime": "NA",
         "geothermal_flux": "NA",
-        "trophic_state": "NA"
+        "trophic_state": "NA",
+        "datalakes_id": 247
     },
     {
         "key": "gajsevsko",
@@ -3323,7 +3321,8 @@
         "residence_time": "NA",
         "mixing_regime": "NA",
         "geothermal_flux": "NA",
-        "trophic_state": "NA"
+        "trophic_state": "NA",
+        "datalakes_id": 248
     },
     {
         "key": "slivnisko",
@@ -3348,7 +3347,8 @@
         "residence_time": "NA",
         "mixing_regime": "NA",
         "geothermal_flux": "NA",
-        "trophic_state": "NA"
+        "trophic_state": "NA",
+        "datalakes_id": 249
     },
     {
         "key": "ledavsko",
@@ -3373,7 +3373,8 @@
         "residence_time": "NA",
         "mixing_regime": "NA",
         "geothermal_flux": "NA",
-        "trophic_state": "NA"
+        "trophic_state": "NA",
+        "datalakes_id": 250
     },
     {
         "key": "smartinsko",
@@ -3398,7 +3399,8 @@
         "residence_time": "NA",
         "mixing_regime": "NA",
         "geothermal_flux": "NA",
-        "trophic_state": "NA"
+        "trophic_state": "NA",
+        "datalakes_id": 251
     },
     {
         "key": "mondsee",
