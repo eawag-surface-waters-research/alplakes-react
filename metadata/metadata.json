@@ -124,6 +124,7 @@
                     "model": "swan",
                     "name": "SWAN",
                     "key": "geneva",
+                    "beta": false,
                     "performance": {
                         "rmse": {
                             "significant_wave_height": 0.056
@@ -223,7 +224,7 @@
             1697032784
         ],
         "3D": {
-            "default": "alplakes_delft3d",
+            "default": "alplakes_mitgcm",
             "spread": 500,
             "models": {
                 "alplakes_delft3d": {
@@ -1383,6 +1384,22 @@
                 }
             ],
             "3D_thermocline": []
+        },
+        "2D": {
+            "default": "alplakes_swan",
+            "models": {
+                "alplakes_swan": {
+                    "model": "swan",
+                    "name": "SWAN",
+                    "key": "neuchatel",
+                    "beta": true,
+                    "performance": {
+                        "rmse": {
+                            "significant_wave_height": "NA"
+                        }
+                    }
+                }
+            }
         }
     },
     {
