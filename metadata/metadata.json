@@ -3270,6 +3270,7 @@
         "mixing_regime": "NA",
         "geothermal_flux": 0.12,
         "trophic_state": "NA",
+        "datalakes_id": 201,
         "webcams": [
             1655388228
         ]
