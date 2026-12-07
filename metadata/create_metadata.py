@@ -5,7 +5,7 @@ import requests
 import functions as func
 
 upload = True
-bucket_folder = "static/website/metadata/master"
+bucket_folder = "static/website/metadata/neu_wave"
 
 flag_country = {
     "swiss": "CH",
@@ -203,7 +203,8 @@ for lake in metadata:
                     "key": key,
                     "model": lake["2D"]["models"][lake["2D"]["default"]]["model"],
                     "parameters": ["significant_wave_height", "wave_direction"],
-                    "performance": lake["2D"]["models"][lake["2D"]["default"]]["performance"]
+                    "performance": lake["2D"]["models"][lake["2D"]["default"]]["performance"],
+                    "beta": lake["2D"]["models"][lake["2D"]["default"]].get("beta", False)
                 }
         layers["layers"].extend(func.model_layers_2d(lake["2D"]["default"], lake["2D"]["models"]))
 
