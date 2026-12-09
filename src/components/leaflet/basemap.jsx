@@ -20,6 +20,7 @@ class Basemap extends Component {
     timestep: false,
     data: false,
     sparkline: false,
+    ranges: false,
     duration: 12000,
   };
   playUpdate = { setDatetime: null };
@@ -29,7 +30,7 @@ class Basemap extends Component {
     if (play) {
       this.disableControls();
       cancelAnimationFrame(this._rafId);
-      var { datetime, timestep, period, data, duration } = this.state;
+      var { datetime, timestep, period, data, ranges, duration } = this.state;
       const range = period[1] - period[0];
       const speed = range / duration;
       let startTime = performance.now();
@@ -53,7 +54,7 @@ class Basemap extends Component {
 
         if (newDatetime !== datetime) {
           datetime = newDatetime;
-          setPlayDatetime(this.layers, datetime, period, data);
+          setPlayDatetime(this.layers, datetime, period, data, ranges);
           this.map.triggerLayersUpdate();
           if (this.playUpdate.setDatetime)
             this.playUpdate.setDatetime(datetime);
@@ -84,13 +85,20 @@ class Basemap extends Component {
       clearInterval(this.intervalId);
     } catch (e) {}
     const datetime = parseInt(event[0]);
-    const { period, data } = this.state;
+    const { period, data, ranges } = this.state;
     this.disableControls();
-    setPlayDatetime(this.layers, datetime, period, data);
+    setPlayDatetime(this.layers, datetime, period, data, ranges);
     if (this.props.setDatetime) this.props.setDatetime(datetime, false);
     this.setState({ datetime, play: false });
   };
-  addControls = (period, datetime, timestep, data, sparkline = false) => {
+  addControls = (
+    period,
+    datetime,
+    timestep,
+    data,
+    sparkline = false,
+    ranges = false,
+  ) => {
     this.setState({
       controls: true,
       play: false,
@@ -99,7 +107,16 @@ class Basemap extends Component {
       timestep,
       data,
       sparkline,
+      ranges,
     });
+    // Bring every animated layer (not just the ones just added) to the
+    // controls' datetime so all layers show the same moment.
+    setPlayDatetime(this.layers, datetime, period, data, ranges);
+    this.map.triggerLayersUpdate();
+    // Report the controls' time last: this runs after update() has stopped
+    // any playback, so it overrides the stop callback's (older) play time and
+    // the parent's time matches the slider.
+    if (this.props.setDatetime) this.props.setDatetime(datetime, false);
   };
   removeControls = () => {
     this.setState({
@@ -110,6 +127,7 @@ class Basemap extends Component {
       timestep: false,
       data: false,
       sparkline: false,
+      ranges: false,
     });
   };
   disableControls = () => {

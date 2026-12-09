@@ -3,6 +3,11 @@ import CONFIG from "../../../config.json";
 import pako from "pako";
 import * as d3 from "d3";
 import * as general from "./general";
+import {
+  frameTimestep,
+  nearestFrame,
+  isOutOfRange,
+} from "../../../components/leaflet/frames";
 
 export const collectMetadata = async (layers, graphSelection) => {
   const functions = {
@@ -161,6 +166,26 @@ const meteoMetadata = (parameters, unit) => {
   return {};
 };
 
+// Initial time when none is set yet: now if the data reaches past now
+// (forecast), otherwise the last frame; kept inside the requested period.
+const defaultDatetime = (start, end, length, period) => {
+  var datetime = end;
+  const now = new Date();
+  if (end > now && length > 1) {
+    const timestep = frameTimestep(start, end, length);
+    const index = Math.ceil((now - start) / timestep);
+    datetime = new Date(start.getTime() + index * timestep);
+  }
+  if (period) {
+    const t = Math.min(
+      Math.max(datetime.getTime(), period[0].getTime()),
+      period[1].getTime(),
+    );
+    datetime = new Date(t);
+  }
+  return datetime;
+};
+
 export const downloadData = async (
   add,
   layers,
@@ -202,17 +227,34 @@ export const downloadData = async (
   }
   if (layers.filter((l) => l.active && l.playControls).length > 0) {
     var dataStore = {};
+    var ranges = {};
     for (let layer of layers.filter((l) => l.active && l.playControls)) {
-      dataStore[layer.id] =
-        layer.sources[layer.source].data[layer.parameter].data;
+      const layerData = layer.sources[layer.source].data[layer.parameter];
+      dataStore[layer.id] = layerData.data;
+      ranges[layer.id] = [layerData.start.getTime(), layerData.end.getTime()];
     }
+    // The slider spans only the times some layer has data for, within the
+    // requested period. Times between layers' ranges are still possible and
+    // are handled per layer (see setPlayDatetime).
+    const spans = Object.values(ranges);
+    var sliderPeriod = [
+      Math.max(period[0].getTime(), Math.min(...spans.map((r) => r[0]))),
+      Math.min(period[1].getTime(), Math.max(...spans.map((r) => r[1]))),
+    ];
+    if (!(sliderPeriod[0] < sliderPeriod[1])) {
+      sliderPeriod = [period[0].getTime(), period[1].getTime()];
+    }
+    datetime = new Date(
+      Math.min(Math.max(datetime.getTime(), sliderPeriod[0]), sliderPeriod[1]),
+    );
     updates.push({
       event: "addPlay",
       options: {
         data: dataStore,
-        period: [period[0].getTime(), period[1].getTime()],
+        period: sliderPeriod,
         datetime: datetime.getTime(),
         timestep: 1800000,
+        ranges,
       },
     });
   }
@@ -264,24 +306,14 @@ const threedDownload = async (
     layer.displayOptions.dataMin = data[layer.parameter].min;
     layer.displayOptions.dataMax = data[layer.parameter].max;
     var index;
-    const timestep =
-      (data[layer.parameter].end - data[layer.parameter].start) /
-      (data[layer.parameter].data.length - 1);
-    period[0] = data[layer.parameter].start;
-    period[1] = data[layer.parameter].end;
+    const { start, end } = data[layer.parameter];
+    const length = data[layer.parameter].data.length;
     if (datetime === false) {
-      index = data[layer.parameter].data.length - 1;
-      datetime = data[layer.parameter].end;
-      const now = new Date();
-      if (data[layer.parameter].end > now) {
-        index = Math.ceil((now - data[layer.parameter].start) / timestep);
-        datetime = new Date(
-          data[layer.parameter].start.getTime() + index * timestep,
-        );
-      }
-    } else {
-      index = Math.ceil((datetime - data[layer.parameter].start) / timestep);
+      datetime = defaultDatetime(start, end, length, period);
     }
+    index = nearestFrame(datetime, start, end, length);
+    // Drawn hidden if the time is outside this layer's data.
+    const empty = isOutOfRange(datetime, start, end);
     const plotTypes = ["raster", "streamlines", "direction"].filter(
       (p) => p in layer.displayOptions && layer.displayOptions[p],
     );
@@ -293,6 +325,7 @@ const threedDownload = async (
         options: {
           data: data[layer.parameter].data[index],
           geometry: data.geometry,
+          empty,
           displayOptions: layer.displayOptions,
         },
       });
@@ -309,6 +342,7 @@ const threedDownload = async (
           datetime: datetime.getTime(),
           times: data[layer.parameter].time.map((t) => t.getTime()),
           geometry: data.geometry,
+          empty,
           displayOptions: layer.displayOptions,
         },
       });
@@ -351,24 +385,14 @@ const twodDownload = async (
     layer.displayOptions.dataMin = data[layer.parameter].min;
     layer.displayOptions.dataMax = data[layer.parameter].max;
     var index;
-    const timestep =
-      (data[layer.parameter].end - data[layer.parameter].start) /
-      (data[layer.parameter].data.length - 1);
-    period[0] = data[layer.parameter].start;
-    period[1] = data[layer.parameter].end;
+    const { start, end } = data[layer.parameter];
+    const length = data[layer.parameter].data.length;
     if (datetime === false) {
-      index = data[layer.parameter].data.length - 1;
-      datetime = data[layer.parameter].end;
-      const now = new Date();
-      if (data[layer.parameter].end > now) {
-        index = Math.ceil((now - data[layer.parameter].start) / timestep);
-        datetime = new Date(
-          data[layer.parameter].start.getTime() + index * timestep,
-        );
-      }
-    } else {
-      index = Math.ceil((datetime - data[layer.parameter].start) / timestep);
+      datetime = defaultDatetime(start, end, length, period);
     }
+    index = nearestFrame(datetime, start, end, length);
+    // Drawn hidden if the time is outside this layer's data.
+    const empty = isOutOfRange(datetime, start, end);
     const plotTypes = ["raster", "streamlines", "direction"].filter(
       (p) => p in layer.displayOptions && layer.displayOptions[p],
     );
@@ -380,6 +404,7 @@ const twodDownload = async (
         options: {
           data: data[layer.parameter].data[index],
           geometry: data.geometry,
+          empty,
           displayOptions: layer.displayOptions,
         },
       });
@@ -401,9 +426,13 @@ const meteoDownload = async (
 ) => {
   const source = layer.sources[layer.source];
   if (period === false) {
+    // Whole hours, so slider steps line up with the hourly data.
+    const hour = 60 * 60 * 1000;
     period = [
-      new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
-      new Date(Date.now() + source.forecast * 24 * 60 * 60 * 1000),
+      new Date(Math.floor((Date.now() - 24 * hour) / hour) * hour),
+      new Date(
+        Math.ceil((Date.now() + source.forecast * 24 * hour) / hour) * hour,
+      ),
     ];
   }
   const data = await downloadMeteo(
@@ -420,30 +449,14 @@ const meteoDownload = async (
     layer.displayOptions.dataMin = data[layer.parameter].min;
     layer.displayOptions.dataMax = data[layer.parameter].max;
     var index;
-    const timestep =
-      (data[layer.parameter].end - data[layer.parameter].start) /
-      (data[layer.parameter].data.length - 1);
-    period[0] = data[layer.parameter].start;
-    period[1] = data[layer.parameter].end;
+    const { start, end } = data[layer.parameter];
+    const length = data[layer.parameter].data.length;
     if (datetime === false) {
-      index = data[layer.parameter].data.length - 1;
-      datetime = data[layer.parameter].end;
-      const now = new Date();
-      if (data[layer.parameter].end > now) {
-        index = Math.ceil((now - data[layer.parameter].start) / timestep);
-        datetime = new Date(
-          data[layer.parameter].start.getTime() + index * timestep,
-        );
-      }
-    } else {
-      index = Math.max(
-        0,
-        Math.min(
-          Math.ceil((datetime - data[layer.parameter].start) / timestep),
-          data[layer.parameter].data.length - 1,
-        ),
-      );
+      datetime = defaultDatetime(start, end, length, period);
     }
+    index = nearestFrame(datetime, start, end, length);
+    // Drawn hidden if the time is outside this layer's data.
+    const empty = isOutOfRange(datetime, start, end);
     const plotTypes = ["raster", "streamlines", "direction"].filter(
       (p) => p in layer.displayOptions && layer.displayOptions[p],
     );
@@ -455,6 +468,7 @@ const meteoDownload = async (
         options: {
           data: data[layer.parameter].data[index],
           geometry: data.geometry,
+          empty,
           displayOptions: layer.displayOptions,
         },
       });
@@ -468,6 +482,7 @@ const meteoDownload = async (
           noParticles: true,
           data: data[layer.parameter].data[index],
           geometry: data.geometry,
+          empty,
           displayOptions: layer.displayOptions,
         },
       });

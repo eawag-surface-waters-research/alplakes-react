@@ -26,6 +26,7 @@ L.Streamlines = L.ImageOverlay.extend({
       this._generateTransformationMatrix(geometry);
     this._data = data;
     this.timer = null;
+    this._empty = false;
 
     this._xMin = bounds.xMin;
     this._yMin = bounds.yMin;
@@ -151,6 +152,21 @@ L.Streamlines = L.ImageOverlay.extend({
     this._ctx.clearRect(0, 0, this._width, this._height);
   },
 
+  // Show nothing (e.g. the current time is outside this layer's data range).
+  // The animation is stopped; the data is kept, so clearing the flag rebuilds
+  // the particles from it.
+  setEmpty: function (empty) {
+    empty = !!empty;
+    if (empty === this._empty) return;
+    this._empty = empty;
+    if (!this._map) return;
+    if (empty) {
+      this._clear();
+    } else {
+      this._reset();
+    }
+  },
+
   onRemove: function (map) {
     this._stopAnimation();
     if (this.options.pane) {
@@ -205,6 +221,7 @@ L.Streamlines = L.ImageOverlay.extend({
 
   _drawLayer: function () {
     this._ctx.clearRect(0, 0, this._width, this._height);
+    if (this._empty) return;
     this._paths = this._prepareParticlePaths();
     let self = this;
     this.timer = d3.timer(function () {
@@ -420,6 +437,7 @@ L.Streamlines = L.ImageOverlay.extend({
   },
 
   getFeatureValue: function (e) {
+    if (this._empty) return null;
     let index = this._getIndexAtPoint(e.latlng.lng, e.latlng.lat);
     if (index === null) {
       return null;

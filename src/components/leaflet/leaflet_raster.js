@@ -27,6 +27,7 @@ L.Raster = L.ImageOverlay.extend({
     if (isNaN(this.options.min)) this.options.min = min(data.flat());
     if (isNaN(this.options.max)) this.options.max = max(data.flat());
     this._points = [];
+    this._empty = false;
   },
   onAdd: function (map) {
     this._map = map;
@@ -105,6 +106,14 @@ L.Raster = L.ImageOverlay.extend({
     if (this._canvas) {
       this._canvas.style.zIndex = this.options.zIndex + 100;
     }
+  },
+  // Show nothing (e.g. the current time is outside this layer's data range).
+  // The data is kept, so clearing the flag redraws it.
+  setEmpty: function (empty) {
+    empty = !!empty;
+    if (empty === this._empty) return;
+    this._empty = empty;
+    if (this._map) this._drawLayer();
   },
   _interpolateGeometryBoundary: function (g) {
     var geometry = g.map((row) => row.slice());
@@ -207,6 +216,11 @@ L.Raster = L.ImageOverlay.extend({
   _drawLayer: function () {
     var ctx = this._ctx;
     ctx.clearRect(0, 0, this._width, this._height);
+    if (this._empty) {
+      // No cells, so tooltips and labels have no value to show.
+      this._points = [];
+      return;
+    }
     var projected = this._projectedVertices;
     if (!projected) return;
     var cell = 0;
@@ -436,7 +450,10 @@ L.Raster = L.ImageOverlay.extend({
         closestDistance = distance;
       }
     }
-    if (closest && closestDistance < this.options.tooltipSensitivity) {
+    if (closest === null) {
+      // No valid cells (e.g. an empty layer).
+      return { value: null, latLng: null, index: null };
+    } else if (closestDistance < this.options.tooltipSensitivity) {
       return this._points[closest];
     } else {
       return { value: null, latLng: this._points[closest].latLng, index: null };

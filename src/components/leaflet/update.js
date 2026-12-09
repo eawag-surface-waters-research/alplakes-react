@@ -18,6 +18,7 @@ import "./leaflet_particletracking";
 import "./leaflet_polylinedraw";
 import "./leaflet_vectorfield";
 import "./leaflet_markerdraw";
+import { frameTimestep, nearestFrame, isOutOfRange } from "./frames";
 import icons from "./icons.json";
 
 export const update = async (
@@ -98,12 +99,17 @@ const addRaster = async (map, layers, id, options, language, server) => {
     return { color: [c[0], c[1], c[2]], point: c[3] };
   });
   displayOptions.palette = palette;
-  layers[id]["data"] = { geometry: options.geometry, data: options.data };
+  layers[id]["data"] = {
+    geometry: options.geometry,
+    data: options.data,
+    empty: !!options.empty,
+  };
   layers[id]["raster"] = new L.Raster(
     options.geometry,
     options.data,
     displayOptions,
   ).addTo(map);
+  layers[id]["raster"].setEmpty(options.empty);
 
   if ("profile" in options.displayOptions && options.displayOptions.profile) {
     layers[id]["profile_control"] = L.control
@@ -152,7 +158,9 @@ const addRaster = async (map, layers, id, options, language, server) => {
     const labelLayer = L.layerGroup([]).addTo(map);
     for (let i = 0; i < options.labels.length; i++) {
       var value;
-      if (options.data.length === 2) {
+      if (options.empty) {
+        value = null;
+      } else if (options.data.length === 2) {
         let valueA = options.data[0][options.labels[i].i][options.labels[i].j];
         let valueB = options.data[1][options.labels[i].i][options.labels[i].j];
         value = valueA + (valueB - valueA) * displayOptions.interpolate;
@@ -217,6 +225,7 @@ const updateRaster = (map, layers, id, options, language) => {
         layers[id].data.data,
         displayOptions,
       ).addTo(map);
+      layers[id]["raster"].setEmpty(layers[id].data.empty);
     }
   }
 };
@@ -250,12 +259,17 @@ const addVectorField = async (map, layers, id, options, language, server) => {
     hover: Translate.addParticles[language],
   };
   displayOptions.id = options.id;
-  layers[id]["data"] = { geometry: options.geometry, data: options.data };
+  layers[id]["data"] = {
+    geometry: options.geometry,
+    data: options.data,
+    empty: !!options.empty,
+  };
   layers[id]["vector"] = new L.vectorfield(
     options.geometry,
     options.data,
     displayOptions,
   ).addTo(map);
+  layers[id]["vector"].setEmpty(options.empty);
 
   if (options.noParticles) {
   } else {
@@ -291,6 +305,7 @@ const updateVectorField = (map, layers, id, options, language) => {
         layers[id].data.data,
         displayOptions,
       ).addTo(map);
+      layers[id]["vector"].setEmpty(layers[id].data.empty);
     }
   }
 };
@@ -318,11 +333,18 @@ const addDirectionField = async (map, layers, id, options, language, server) => 
     enabledFunction: server.disableControls,
   };
   var data = directionToVectorData(options.data);
-  layers[id]["data"] = { geometry: options.geometry, data };
+  // `direction` marks the slot as holding converted (u|v) frames.
+  layers[id]["data"] = {
+    geometry: options.geometry,
+    data,
+    empty: !!options.empty,
+    direction: true,
+  };
   var field = L.vectorfield(options.geometry, data, displayOptions);
   field.options.min = 0;
   field.options.max = 3;
   field.addTo(map);
+  field.setEmpty(options.empty);
   layers[id]["direction"] = field;
 };
 
@@ -350,6 +372,7 @@ const updateDirectionField = (map, layers, id, options, language) => {
       field.options.min = 0;
       field.options.max = 1;
       field.addTo(map);
+      field.setEmpty(layers[id].data.empty);
       layers[id]["direction"] = field;
     }
   }
@@ -370,6 +393,7 @@ const updateStreamlines = (map, layers, id, options, language) => {
         layers[id].data.data,
         options,
       ).addTo(map);
+      layers[id]["streamlines"].setEmpty(layers[id].data.empty);
     }
   }
 };
@@ -568,6 +592,7 @@ const addPlay = (options, addControls) => {
     options.timestep,
     options.data,
     options.sparkline,
+    options.ranges,
   );
 };
 
@@ -737,53 +762,64 @@ const setBounds = (map, bounds) => {
   });
 };
 
-export const setPlayDatetime = (layers, datetime, period, data) => {
+export const setPlayDatetime = (
+  layers,
+  datetime,
+  period,
+  data,
+  ranges = false,
+) => {
   for (let key of Object.keys(data)) {
-    const timestep = (period[1] - period[0]) / data[key].length;
-    var i0 = Math.max(
-      Math.min(
-        Math.floor((datetime - period[0]) / timestep),
-        data[key].length - 1,
-      ),
-      0,
-    );
+    if (!layers[key] || !data[key] || data[key].length === 0) continue;
+    // Each layer is indexed against its own data range; falls back to the
+    // shared period for callers that don't supply ranges.
+    const [start, end] = (ranges && ranges[key]) || period;
+    const length = data[key].length;
+    // Outside the range the layer is hidden (setEmpty) but still holds the
+    // nearest real frame, so a layer created from layers[key].data later is
+    // valid and redraws as soon as the time comes back into range.
+    const empty = isOutOfRange(datetime, start, end);
+    const t = Math.min(Math.max(datetime, start), end);
+    const i = nearestFrame(t, start, end, length);
+    const frame = data[key][i];
+    if ("data" in layers[key]) {
+      layers[key]["data"]["data"] = layers[key]["data"]["direction"]
+        ? directionToVectorData(frame)
+        : frame;
+      layers[key]["data"]["empty"] = empty;
+    }
     for (let plot_type of Object.keys(layers[key])) {
+      const layer = layers[key][plot_type];
       if (plot_type === "data") {
       } else if (plot_type === "raster") {
-        if (i0 === data[key].length - 1) {
-          i0 = i0 - 1;
-        }
-        const i1 = i0 + 1;
-        const beforeValue = period[0] + i0 * timestep;
-        const afterValue = beforeValue + timestep;
+        // Interpolate between the frames either side of the time.
+        const timestep = frameTimestep(start, end, length);
+        const r0 = Math.max(
+          Math.min(Math.floor((t - start) / timestep), length - 2),
+          0,
+        );
+        const r1 = Math.min(r0 + 1, length - 1);
         const interpolate =
-          (datetime - beforeValue) / (afterValue - beforeValue);
-        if ("data" in layers[key]) {
-          layers[key]["data"]["data"] = data[key][i0];
-        }
-        layers[key][plot_type].update([data[key][i0], data[key][i1]], {
-          interpolate,
-        });
+          r1 === r0
+            ? 0
+            : Math.min(Math.max((t - (start + r0 * timestep)) / timestep, 0), 1);
+        layer.update([data[key][r0], data[key][r1]], { interpolate });
+        layer.setEmpty(empty);
       } else if (plot_type === "labels") {
-        updateLabels(layers[key][plot_type], layers[key]["raster"]);
+        updateLabels(layer, layers[key]["raster"]);
       } else if (plot_type === "particles_control") {
-        layers[key][plot_type].update(datetime, false);
+        layer.update(datetime, false);
       } else if (
         plot_type.includes("transect") ||
         plot_type.includes("profile") ||
         plot_type.includes("wave_timeseries")
       ) {
       } else if (plot_type === "direction") {
-        const converted = directionToVectorData(data[key][i0]);
-        if ("data" in layers[key]) {
-          layers[key]["data"]["data"] = converted;
-        }
-        layers[key]["direction"].update(converted, false);
+        layer.update(layers[key]["data"]["data"], false);
+        layer.setEmpty(empty);
       } else {
-        if ("data" in layers[key]) {
-          layers[key]["data"]["data"] = data[key][i0];
-        }
-        layers[key][plot_type].update(data[key][i0], false);
+        layer.update(frame, false);
+        if (typeof layer.setEmpty === "function") layer.setEmpty(empty);
       }
     }
   }

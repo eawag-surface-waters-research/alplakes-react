@@ -49,6 +49,7 @@ L.VectorField = L.ImageOverlay.extend({
       }
       if (spacing !== Infinity) this.options.tooltipSensitivity = spacing * 4;
     }
+    this._empty = false;
   },
   onAdd: function (map) {
     this._map = map;
@@ -146,6 +147,14 @@ L.VectorField = L.ImageOverlay.extend({
     if (this._canvas) {
       this._canvas.style.zIndex = this.options.zIndex + 100;
     }
+  },
+  // Show nothing (e.g. the current time is outside this layer's data range).
+  // The data is kept, so clearing the flag redraws it.
+  setEmpty: function (empty) {
+    empty = !!empty;
+    if (empty === this._empty) return;
+    this._empty = empty;
+    this._redraw();
   },
   _pointsList: function () {
     var points = [];
@@ -387,6 +396,10 @@ L.VectorField = L.ImageOverlay.extend({
     if (!this._map) {
       return;
     }
+    if (this._empty) {
+      this._ctx.clearRect(0, 0, this._width, this._height);
+      return;
+    }
     this._drawArrows();
   },
 
@@ -445,7 +458,9 @@ L.VectorField = L.ImageOverlay.extend({
   },
 
   _queryValue: function (click) {
-    let index = this._getIndexAtPoint(click.latlng.lng, click.latlng.lat);
+    let index = this._empty
+      ? null
+      : this._getIndexAtPoint(click.latlng.lng, click.latlng.lat);
     if (index === null) {
       click["value"] = { u: null, v: null };
     } else {
@@ -457,6 +472,8 @@ L.VectorField = L.ImageOverlay.extend({
     return click;
   },
   getFeatureValue: function (e) {
+    // Empty layer (time outside its data range): no value to show.
+    if (this._empty) return null;
     let index = this._getIndexAtPoint(e.latlng.lng, e.latlng.lat);
     if (index === null) {
       return null;

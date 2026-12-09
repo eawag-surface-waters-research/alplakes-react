@@ -48,6 +48,30 @@ class Map extends Component {
   // Cache of layer id lists for other lakes, keyed by lake key (promises)
   lakeLayerIds = {};
 
+  // Latest slider time reported by the Basemap (on slider moves, during
+  // play, and whenever play controls are (re)added). Kept outside state so the
+  // play loop (which reports every 500 ms) does not re-render the page.
+  liveDatetime = null;
+
+  setDatetime = (datetime) => {
+    this.liveDatetime = new Date(datetime);
+  };
+
+  // Clip the requested period to the layer's own data range so graph
+  // requests never ask for dates the model does not have. If they don't
+  // overlap, send the period unchanged and let the API report no data.
+  layerPeriod = (layer, period) => {
+    try {
+      const data = layer.sources[layer.source].data[layer.parameter];
+      const start = Math.max(period[0].getTime(), data.start.getTime());
+      const end = Math.min(period[1].getTime(), data.end.getTime());
+      if (!(start < end)) return period;
+      return [new Date(start), new Date(end)];
+    } catch (e) {
+      return period;
+    }
+  };
+
   layersUrl = (key) =>
     CONFIG.alplakes_bucket +
     `/static/website/metadata/${CONFIG.branch}/${key}_layers.json?timestamp=${
@@ -178,7 +202,7 @@ class Map extends Component {
       CONFIG.alplakes_api,
       source.model,
       source.key,
-      period,
+      this.layerPeriod(layer, period),
       latlng,
     );
     if (data) {
@@ -201,7 +225,7 @@ class Map extends Component {
       CONFIG.alplakes_api,
       source.model,
       source.key,
-      period,
+      this.layerPeriod(layer, period),
       latlng,
     );
     this.loaded();
@@ -225,7 +249,7 @@ class Map extends Component {
       CONFIG.alplakes_api,
       source.model,
       source.key,
-      period,
+      this.layerPeriod(layer, period),
       latlng,
     );
     this.loaded();
@@ -407,7 +431,7 @@ class Map extends Component {
       layers,
       updates,
       period,
-      datetime,
+      this.liveDatetime ?? datetime,
       depth,
       mapId,
       initial,
@@ -558,6 +582,7 @@ class Map extends Component {
     if (period !== value) {
       period = value;
       datetime = value[0];
+      this.liveDatetime = null;
       var ids = [];
       for (let layer of layers) {
         if (layer.active && layer.playControls) {
@@ -745,6 +770,7 @@ class Map extends Component {
               getTransect={this.getTransect}
               getProfile={this.getProfile}
               getWaveTimeseries={this.getWaveTimeseries}
+              setDatetime={this.setDatetime}
               getSatelliteTimeseries={this.getSatelliteTimeseries}
               downloadSatelliteTimeseries={this.downloadSatelliteTimeseries}
               closeSatelliteTimeseriesModel={this.closeSatelliteTimeseriesModel}
