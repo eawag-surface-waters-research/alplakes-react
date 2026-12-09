@@ -341,6 +341,9 @@ for lake in metadata:
 
 
     # Satellite data
+    if key in satellite and "exclude_satellite" in lake:
+        satellite[key] = {sat: [p for p in params if p not in lake["exclude_satellite"].get(sat, [])]
+                          for sat, params in satellite[key].items()}
     if key in satellite:
         add = True
         satellite_data = []

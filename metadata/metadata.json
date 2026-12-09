@@ -3270,7 +3270,10 @@
         "mixing_regime": "NA",
         "geothermal_flux": 0.12,
         "trophic_state": "NA",
-        "datalakes_id": 201
+        "datalakes_id": 201,
+        "exclude_satellite": {
+            "sentinel3": ["chla"]
+        }
     },
     {
         "key": "pernisko",
