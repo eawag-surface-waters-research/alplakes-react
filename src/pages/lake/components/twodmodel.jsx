@@ -298,13 +298,14 @@ class TwoDModel extends Component {
           <span>
             {Translations.waves[language]} - 2D{" "}
             <Information information={Translations.twodmodelText[language]} />
-            <div className="new-flag">
-              <div className="new-flag-label">new</div>
-              <div className="new-flag-box">
-                {Translations.newFeatureFeedback[language]}{" "}
-                james.runnalls@eawag.ch
+            {parameters.beta && (
+              <div className="beta-flag">
+                <div className="beta-flag-label">beta</div>
+                <div className="beta-flag-box">
+                  {Translations.betaModelTransfer[language]}
+                </div>
               </div>
-            </div>
+            )}
           </span>
           <a
             className="design-conditions-link"

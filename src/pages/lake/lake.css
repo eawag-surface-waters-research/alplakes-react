@@ -95,7 +95,7 @@
   text-decoration: none;
 }
 
-.main .lake .twodmodel .new-flag {
+.main .lake .twodmodel .beta-flag {
   display: inline-block;
   position: relative;
   vertical-align: middle;
@@ -103,7 +103,7 @@
   font-weight: 400;
 }
 
-.main .lake .twodmodel .new-flag .new-flag-label {
+.main .lake .twodmodel .beta-flag .beta-flag-label {
   background-color: #a13145;
   color: #ffffff;
   border: 1px solid #a13145;
@@ -117,7 +117,7 @@
   cursor: default;
 }
 
-.main .lake .twodmodel .new-flag .new-flag-box {
+.main .lake .twodmodel .beta-flag .beta-flag-box {
   display: none;
   position: absolute;
   left: 0;
@@ -137,15 +137,15 @@
   font-weight: 400;
 }
 
-.main .lake .twodmodel .new-flag .new-flag-box a {
+.main .lake .twodmodel .beta-flag .beta-flag-box a {
   color: var(--link-color);
 }
 
-.main .lake .twodmodel .new-flag:hover .new-flag-label {
+.main .lake .twodmodel .beta-flag:hover .beta-flag-label {
   box-shadow: var(--box-shadow);
 }
 
-.main .lake .twodmodel .new-flag:hover .new-flag-box {
+.main .lake .twodmodel .beta-flag:hover .beta-flag-box {
   display: block;
 }
 
@@ -1594,13 +1594,13 @@
     font-size: 16px;
   }
 
-  .main .lake .twodmodel .new-flag .new-flag-label {
+  .main .lake .twodmodel .beta-flag .beta-flag-label {
     font-size: 12px;
     line-height: 18px;
     padding: 1px 10px;
   }
 
-  .main .lake .twodmodel .new-flag .new-flag-box {
+  .main .lake .twodmodel .beta-flag .beta-flag-box {
     position: fixed;
     left: 0;
     right: 0;

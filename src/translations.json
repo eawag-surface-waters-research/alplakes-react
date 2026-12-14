@@ -1747,11 +1747,11 @@
     "FR": "Conditions de dimensionnement",
     "IT": "Condizioni di progetto"
   },
-  "newFeatureFeedback": {
-    "EN": "This is a new feature. We welcome your feedback at",
-    "DE": "Dies ist eine neue Funktion. Wir freuen uns über Ihr Feedback an",
-    "FR": "Il s'agit d'une nouvelle fonctionnalité. Nous serions ravis de recevoir vos commentaires à",
-    "IT": "Questa è una nuova funzionalità. Siamo lieti di ricevere il vostro feedback all'indirizzo"
+  "betaModelTransfer": {
+    "EN": "This model is in beta. Model parameters are transferred from a validated model, but no direct validation against observations is available for this lake.",
+    "DE": "Dieses Modell befindet sich in der Beta-Phase. Die Modellparameter wurden von einem validierten Modell übernommen, eine direkte Validierung mit Messdaten ist für diesen See jedoch nicht verfügbar.",
+    "FR": "Ce modèle est en version bêta. Les paramètres du modèle sont transférés d'un modèle validé, mais aucune validation directe par des observations n'est disponible pour ce lac.",
+    "IT": "Questo modello è in versione beta. I parametri del modello sono trasferiti da un modello validato, ma per questo lago non è disponibile una validazione diretta con le osservazioni."
   },
   "betaWarning": {
     "EN": "This product is still in beta, results are under evaluation and should be used with caution.",
