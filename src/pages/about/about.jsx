@@ -14,6 +14,7 @@ import torpilleIcon from "../../img/torpille.png";
 import gardaseeIcon from "../../img/gardasee.png";
 import badiportalIcon from "../../img/badiportal.png";
 import badiInfoIcon from "../../img/badi-info.png";
+import lakeviewIcon from "../../img/lakeview.png";
 import Translations from "../../translations.json";
 import "./about.css";
 import ScrollUp from "../../components/scrollup/scrollup";
@@ -651,6 +652,29 @@ class About extends Component {
                   <div class="card-actions">
                     <a
                       href="https://www.badi-info.ch/"
+                      class="btn btn-primary"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Visit site
+                    </a>
+                  </div>
+                </div>
+                <div class="grid-inner">
+                  <div class="card-header">
+                    <div class="card-icon">
+                      <img src={lakeviewIcon} alt="Badi-Info favicon" />
+                    </div>
+                    <div class="card-title">Lakeview Cannobio</div>
+                  </div>
+                  <p class="card-description">
+                    Holiday park on Lake Maggiore near Cannobio, showing the current 
+                    Alplakes water temperature, a seasonal chart and the lake level 
+                    so guests can plan their swim.
+                  </p>
+                  <div class="card-actions">
+                    <a
+                      href="https://lakeview.eu/wassertemperatur-cannobio-lago-maggiore/"
                       class="btn btn-primary"
                       target="_blank"
                       rel="noreferrer"
