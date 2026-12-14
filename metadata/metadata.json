@@ -46,10 +46,11 @@
         "default_depth": 0.7,
         "current_temperature": true,
         "webcams": [
-            1697037687,
             1371660606,
             1551967599,
-            1357984128
+            1357984128,
+            1551968217,
+            1759008664
         ],
         "3D": {
             "default": "alplakes_delft3d",
@@ -217,10 +218,10 @@
         "surface_area": 88.5,
         "default_depth": 1,
         "webcams": [
-            1684180304,
             1372681309,
             1632332807,
-            1697032784
+            1610537605,
+            1434950911
         ],
         "3D": {
             "default": "alplakes_delft3d",
@@ -299,10 +300,6 @@
         "datalakes_id": 2,
         "swiss_bathy": true,
         "default_depth": 0.7,
-        "webcams": [
-            1649936556,
-            1649909237
-        ],
         "3D": {
             "default": "alplakes_delft3d",
             "spread": 250,
@@ -342,7 +339,12 @@
                 }
             ],
             "3D_thermocline": []
-        }
+        },
+        "webcams": [
+            1423817599,
+            1292513685,
+            1793905010
+        ]
     },
     {
         "key": "greifensee",
@@ -649,8 +651,9 @@
         "sediment_oxygen_uptake_rate": -32.8,
         "default_depth": 1,
         "webcams": [
-            1249042608,
-            1451403794
+            1451403794,
+            1199703652,
+            1335098364
         ],
         "3D": {
             "default": "alplakes_delft3d",
@@ -784,9 +787,6 @@
         "current_temperature": true,
         "sediment_oxygen_uptake_rate": -19.7,
         "default_depth": 1,
-        "webcams": [
-            1336805325
-        ],
         "3D": {
             "default": "alplakes_delft3d",
             "spread": 100,
@@ -819,7 +819,10 @@
                 }
             ],
             "3D_thermocline": []
-        }
+        },
+        "webcams": [
+            1793903308
+        ]
     },
     {
         "key": "joux",
@@ -996,8 +999,7 @@
         "datalakes_id": 41,
         "default_depth": 1,
         "webcams": [
-            1732896011,
-            1700205092
+            1732896011
         ],
         "3D": {
             "default": "alplakes_delft3d",
@@ -1142,9 +1144,9 @@
         "swiss_bathy": true,
         "current_temperature": true,
         "webcams": [
-            1697040784,
             1588059959,
-            1461848356
+            1461848356,
+            1563307574
         ],
         "sediment_oxygen_uptake_rate": -10.6
     },
@@ -1176,9 +1178,9 @@
         "swiss_bathy": true,
         "webcams": [
             1697030972,
-            1292513874,
             1514960696,
-            1371732007
+            1371732007,
+            1651007271
         ],
         "current_temperature": true
     },
@@ -1205,9 +1207,6 @@
         "mixing_regime": "Monomictic",
         "geothermal_flux": 0.08,
         "trophic_state": "",
-        "webcams": [
-            1371651001
-        ],
         "datalakes_id": 19
     },
     {
@@ -1344,8 +1343,10 @@
         "swiss_bathy": true,
         "sediment_oxygen_uptake_rate": -27.8,
         "webcams": [
-            1697040234,
-            1697035721
+            1697035721,
+            1748448004,
+            1756475968,
+            1793908717
         ],
         "3D": {
             "default": "alplakes_mitgcm",
@@ -1536,7 +1537,8 @@
             1697036682,
             1238787692,
             1510953922,
-            1146478867
+            1746101599,
+            1228317630
         ],
         "3D": {
             "default": "alplakes_mitgcm",
@@ -1621,9 +1623,9 @@
         "current_temperature": true,
         "sediment_oxygen_uptake_rate": -18.4,
         "webcams": [
-            1677420093,
-            1689410259,
-            1697038157
+            1756742416,
+            1703775043,
+            1703774856
         ]
     },
     {
@@ -1722,7 +1724,8 @@
         "datalakes_id": 42,
         "webcams": [
             1467181139,
-            1571849656
+            1651768560,
+            1677241919
         ]
     },
     {
@@ -1776,7 +1779,7 @@
         "datalakes_id": 38,
         "swiss_bathy": true,
         "webcams": [
-            1547656758
+            1239271528
         ]
     },
     {
@@ -1853,10 +1856,7 @@
         "mixing_regime": "Monomictic",
         "geothermal_flux": 0.09,
         "trophic_state": "",
-        "datalakes_id": 44,
-        "webcams": [
-            1402660973
-        ]
+        "datalakes_id": 44
     },
     {
         "key": "rotsee",
@@ -3100,7 +3100,6 @@
         "trophic_state": "NA",
         "webcams": [
             1594181949,
-            1226929566,
             1565375126,
             1308563875
         ],
@@ -3487,7 +3486,8 @@
         "geothermal_flux": "NA",
         "trophic_state": "NA",
         "webcams": [
-            1420617893, 1621033846, 1511334387
+            1621033846,
+            1719490495
         ]
     },
     {
@@ -3515,7 +3515,9 @@
         "geothermal_flux": "NA",
         "trophic_state": "NA",
         "webcams": [
-            1528494560, 1610402097
+            1793871790,
+            1655722957,
+            1793871924
         ]
     },
     {
@@ -3652,7 +3654,7 @@
         "geothermal_flux": "NA",
         "trophic_state": "NA",
         "webcams": [
-            1723153847
+            1793871987
         ]
     },
     {
@@ -3680,7 +3682,10 @@
         "geothermal_flux": "NA",
         "trophic_state": "NA",
         "webcams": [
-            1511734271, 1568843403, 1575668979, 1621633824
+            1793871902,
+            1793871989,
+            1793871901,
+            1793871773
         ]
     },
     {
@@ -3736,7 +3741,8 @@
         "geothermal_flux": "NA",
         "trophic_state": "NA",
         "webcams": [
-            1713738977, 1573768199
+            1793871746,
+            1793871991
         ]
     },
     {
@@ -3764,7 +3770,7 @@
         "geothermal_flux": "NA",
         "trophic_state": "NA",
         "webcams": [
-            1348040275, 1658235358, 1669726559
+            1348040275, 1669726559
         ]
     },
     {
@@ -3792,7 +3798,12 @@
         "geothermal_flux": "NA",
         "trophic_state": "NA",
         "webcams": [
-            1349910056, 1529358535, 1373920936, 1690471321
+            1690471321,
+            1229966895,
+            1183201702,
+            1183201176,
+            1793871856,
+            1793871937
         ]
     },
     {
@@ -4092,7 +4103,7 @@
         "trophic_state": "NA",
         "webcams": [
             1248885715,
-            1665442424
+            1462972761
         ]
     },
     {
@@ -6801,8 +6812,9 @@
         "datalakes_id": 228,
         "webcams": [
             1523577680,
-            1456908799,
-            1232466080
+            1395177898,
+            1793912935,
+            1682280464
         ]
     },
     {
@@ -7033,7 +7045,7 @@
         "volume": "NA",
         "datalakes_id": 238,
         "webcams": [
-            1320674334
+            1793910020
         ]
     },
     {
@@ -7136,8 +7148,9 @@
         "volume": "NA",
         "datalakes_id": 242,
         "webcams": [
-            1202207770,
-            1622826531
+            1622826531,
+            1658753135,
+            1608979107
         ]
     },
     {
@@ -7163,5 +7176,4492 @@
           "volume": "NA",
           "datalakes_id": 245,
           "mapHide": true
-      }
+      },
+    {
+        "key": "neusiedl",
+        "name": {
+            "EN": "Lake Neusiedl",
+            "DE": "Neusiedler See",
+            "FR": "Lac de Neusiedl",
+            "IT": "Lago di Neusiedl"
+        },
+        "area": 144.578,
+        "ave_depth": 1.1,
+        "max_depth": 1.8,
+        "elevation": 115,
+        "latitude": 47.8065,
+        "longitude": 16.7417,
+        "flags": [
+            "austrian",
+            "hungarian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.32,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1562319369,
+            1793871988,
+            1567423594,
+            1568533630,
+            1232543302
+        ]
+    },
+    {
+        "key": "serreponcon",
+        "name": {
+            "EN": "Lac de Serre-Ponçon",
+            "DE": "Lac de Serre-Ponçon",
+            "FR": "Lac de Serre-Ponçon",
+            "IT": "Lago di Serre-Ponçon"
+        },
+        "area": 27.583,
+        "ave_depth": 45,
+        "max_depth": 90.0,
+        "elevation": 780,
+        "latitude": 44.4977,
+        "longitude": 6.3148,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 1.272,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1675514708,
+            1793912370,
+            1197885308,
+            1675514477
+        ]
+    },
+    {
+        "key": "saintecroix",
+        "name": {
+            "EN": "Lake of Sainte-Croix",
+            "DE": "Lac de Sainte-Croix",
+            "FR": "Lac de Sainte-Croix",
+            "IT": "Lago di Sainte-Croix"
+        },
+        "area": 20.659,
+        "ave_depth": 34.6,
+        "max_depth": 93.0,
+        "elevation": 470,
+        "latitude": 43.7663,
+        "longitude": 6.1837,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.76,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793908813,
+            1793908812,
+            1688107334
+        ]
+    },
+    {
+        "key": "orta",
+        "name": {
+            "EN": "Lake Orta",
+            "DE": "Ortasee",
+            "FR": "Lac d'Orta",
+            "IT": "Lago d'Orta"
+        },
+        "area": 18.262,
+        "ave_depth": 71,
+        "max_depth": 143.0,
+        "elevation": 290,
+        "latitude": 45.8187,
+        "longitude": 8.3943,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 1.3,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1547493083,
+            1547494160,
+            1299166808,
+            1651169479
+        ]
+    },
+    {
+        "key": "forggensee",
+        "name": {
+            "EN": "Forggensee",
+            "DE": "Forggensee",
+            "FR": "Forggensee",
+            "IT": "Forggensee"
+        },
+        "area": 14.42,
+        "ave_depth": 11,
+        "max_depth": 35.0,
+        "elevation": 780,
+        "latitude": 47.6144,
+        "longitude": 10.7426,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.168,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1363799287,
+            1285317806
+        ]
+    },
+    {
+        "key": "vouglans",
+        "name": {
+            "EN": "Lac de Vouglans",
+            "DE": "Lac de Vouglans",
+            "FR": "Lac de Vouglans",
+            "IT": "Lago di Vouglans"
+        },
+        "area": 17.041,
+        "ave_depth": 37.8,
+        "max_depth": 100.0,
+        "elevation": 430,
+        "latitude": 46.4879,
+        "longitude": 5.683,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.605,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "varese",
+        "name": {
+            "EN": "Lake Varese",
+            "DE": "Lago di Varese",
+            "FR": "Lac de Varèse",
+            "IT": "Lago di Varese"
+        },
+        "area": 13.962,
+        "ave_depth": 11,
+        "max_depth": 26.0,
+        "elevation": 238,
+        "latitude": 45.8155,
+        "longitude": 8.7365,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.153,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1382180555
+        ]
+    },
+    {
+        "key": "grosserbrombachsee",
+        "name": {
+            "EN": "Großer Brombachsee",
+            "DE": "Großer Brombachsee",
+            "FR": "Großer Brombachsee",
+            "IT": "Großer Brombachsee"
+        },
+        "area": 8.272,
+        "ave_depth": 16.6,
+        "max_depth": 32.5,
+        "elevation": 407,
+        "latitude": 49.1312,
+        "longitude": 10.9273,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.1444,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "achensee",
+        "name": {
+            "EN": "Lake Achen",
+            "DE": "Achensee",
+            "FR": "Achensee",
+            "IT": "Achensee"
+        },
+        "area": 7.323,
+        "ave_depth": 67,
+        "max_depth": 133.0,
+        "elevation": 929,
+        "latitude": 47.4643,
+        "longitude": 11.7091,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.4542,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1274542142,
+            1300017396
+        ]
+    },
+    {
+        "key": "santacroce",
+        "name": {
+            "EN": "Lake Santa Croce",
+            "DE": "Lago di Santa Croce",
+            "FR": "Lac de Santa Croce",
+            "IT": "Lago di Santa Croce"
+        },
+        "area": 6.369,
+        "ave_depth": 33,
+        "max_depth": 44.0,
+        "elevation": 386,
+        "latitude": 46.1109,
+        "longitude": 12.3396,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.12,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1548114439
+        ]
+    },
+    {
+        "key": "waging",
+        "name": {
+            "EN": "Waginger See",
+            "DE": "Waginger See",
+            "FR": "Waginger See",
+            "IT": "Waginger See"
+        },
+        "area": 8.757,
+        "ave_depth": 13.7,
+        "max_depth": 27.0,
+        "elevation": 442,
+        "latitude": 47.9547,
+        "longitude": 12.7494,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0904,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1476795429,
+            1232877359
+        ]
+    },
+    {
+        "key": "montcenis",
+        "name": {
+            "EN": "Mont Cenis Lake",
+            "DE": "Lac du Mont-Cenis",
+            "FR": "Lac du Mont-Cenis",
+            "IT": "Lago del Moncenisio"
+        },
+        "area": 6.273,
+        "ave_depth": 47,
+        "max_depth": 95.0,
+        "elevation": 1974,
+        "latitude": 45.2374,
+        "longitude": 6.9268,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.333,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1646503352
+        ]
+    },
+    {
+        "key": "reschensee",
+        "name": {
+            "EN": "Lake Reschen",
+            "DE": "Reschensee",
+            "FR": "Lac de Resia",
+            "IT": "Lago di Resia"
+        },
+        "area": 6.152,
+        "ave_depth": 18.2,
+        "max_depth": 28.0,
+        "elevation": 1498,
+        "latitude": 46.8016,
+        "longitude": 10.5306,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.116,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1302539310,
+            1793904719,
+            1793871982,
+            1793871990
+        ]
+    },
+    {
+        "key": "weissenseenaggl",
+        "name": {
+            "EN": "Weißensee",
+            "DE": "Weißensee",
+            "FR": "Weißensee",
+            "IT": "Weißensee"
+        },
+        "area": 6.705,
+        "ave_depth": 35,
+        "max_depth": 97.0,
+        "elevation": 930,
+        "latitude": 46.7085,
+        "longitude": 13.3396,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.226099,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793872048,
+            1793872046,
+            1793872043
+        ]
+    },
+    {
+        "key": "viverone",
+        "name": {
+            "EN": "Lake Viverone",
+            "DE": "Lago di Viverone",
+            "FR": "Lac de Viverone",
+            "IT": "Lago di Viverone"
+        },
+        "area": 5.694,
+        "ave_depth": 22.4,
+        "max_depth": 50.0,
+        "elevation": 230,
+        "latitude": 45.4161,
+        "longitude": 8.0343,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.128,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1259099254
+        ]
+    },
+    {
+        "key": "pusiano",
+        "name": {
+            "EN": "Lake Pusiano",
+            "DE": "Lago di Pusiano",
+            "FR": "Lac de Pusiano",
+            "IT": "Lago di Pusiano"
+        },
+        "area": 5.314,
+        "ave_depth": 14,
+        "max_depth": 24.0,
+        "elevation": 259,
+        "latitude": 45.8012,
+        "longitude": 9.27,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.07,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "mezzola",
+        "name": {
+            "EN": "Lago di Mezzola",
+            "DE": "Lago di Mezzola",
+            "FR": "Lac de Mezzola",
+            "IT": "Lago di Mezzola"
+        },
+        "area": 4.799,
+        "ave_depth": 40,
+        "max_depth": 69.0,
+        "elevation": 200,
+        "latitude": 46.1997,
+        "longitude": 9.4378,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.2,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "monteynardavignonet",
+        "name": {
+            "EN": "Lake of Monteynard-Avignonet",
+            "DE": "Lac de Monteynard-Avignonet",
+            "FR": "Lac de Monteynard-Avignonet",
+            "IT": "Lac de Monteynard-Avignonet"
+        },
+        "area": 6.484,
+        "ave_depth": 41.7,
+        "max_depth": 115.0,
+        "elevation": 490,
+        "latitude": 44.9116,
+        "longitude": 5.6757,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.275,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1228771075
+        ]
+    },
+    {
+        "key": "schluchsee",
+        "name": {
+            "EN": "Schluchsee",
+            "DE": "Schluchsee",
+            "FR": "Lac de Schluch",
+            "IT": "Schluchsee"
+        },
+        "area": 4.813,
+        "ave_depth": 22.1,
+        "max_depth": 61.0,
+        "elevation": 930,
+        "latitude": 47.8173,
+        "longitude": 8.151,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.108,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1669377866
+        ]
+    },
+    {
+        "key": "ptuj",
+        "name": {
+            "EN": "Lake Ptuj",
+            "DE": "Ptujsko jezero",
+            "FR": "Ptujsko jezero",
+            "IT": "Ptujsko jezero"
+        },
+        "area": 4.576,
+        "ave_depth": 5.8,
+        "max_depth": 12.0,
+        "elevation": 212,
+        "latitude": 46.4049,
+        "longitude": 15.8906,
+        "flags": [
+            "slovenian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.02,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "garlate",
+        "name": {
+            "EN": "Lake Garlate",
+            "DE": "Lago di Garlate",
+            "FR": "Lago di Garlate",
+            "IT": "Lago di Garlate"
+        },
+        "area": 4.239,
+        "ave_depth": 15,
+        "max_depth": 34.0,
+        "elevation": 205,
+        "latitude": 45.8235,
+        "longitude": 9.4047,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.07,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "grundlsee",
+        "name": {
+            "EN": "Grundlsee",
+            "DE": "Grundlsee",
+            "FR": "Grundlsee",
+            "IT": "Grundlsee"
+        },
+        "area": 4.16,
+        "ave_depth": 35.1,
+        "max_depth": 62.0,
+        "elevation": 708,
+        "latitude": 47.6305,
+        "longitude": 13.8589,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.1453,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1182083160
+        ]
+    },
+    {
+        "key": "saintpoint",
+        "name": {
+            "EN": "Lac de Saint-Point",
+            "DE": "Lac de Saint-Point",
+            "FR": "Lac de Saint-Point",
+            "IT": "Lac de Saint-Point"
+        },
+        "area": 4.08,
+        "ave_depth": "NA",
+        "max_depth": 43.0,
+        "elevation": 850,
+        "latitude": 46.815,
+        "longitude": 6.3113,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0816,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1625130007
+        ]
+    },
+    {
+        "key": "paladru",
+        "name": {
+            "EN": "Lake Paladru",
+            "DE": "Lac de Paladru",
+            "FR": "Lac de Paladru",
+            "IT": "Lac de Paladru"
+        },
+        "area": 3.908,
+        "ave_depth": 25,
+        "max_depth": 36.0,
+        "elevation": 492,
+        "latitude": 45.4534,
+        "longitude": 5.5323,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.097,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "annone",
+        "name": {
+            "EN": "Lake Annone",
+            "DE": "Lago di Annone",
+            "FR": "Lac d'Annone",
+            "IT": "Lago di Annone"
+        },
+        "area": 5.287,
+        "ave_depth": 5,
+        "max_depth": 11.3,
+        "elevation": 224,
+        "latitude": 45.8103,
+        "longitude": 9.35,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0308,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1282236854
+        ]
+    },
+    {
+        "key": "comabbio",
+        "name": {
+            "EN": "Lago di Comabbio",
+            "DE": "Lago di Comabbio",
+            "FR": "Lac de Comabbio",
+            "IT": "Lago di Comabbio"
+        },
+        "area": 3.415,
+        "ave_depth": 4.5,
+        "max_depth": 8.0,
+        "elevation": 243,
+        "latitude": 45.7641,
+        "longitude": 8.6923,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0163,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "altmuhl",
+        "name": {
+            "EN": "Altmühlsee",
+            "DE": "Altmühlsee",
+            "FR": "Altmühlsee",
+            "IT": "Altmühlsee"
+        },
+        "area": 4.327,
+        "ave_depth": 2.5,
+        "max_depth": 3.0,
+        "elevation": 413,
+        "latitude": 49.1349,
+        "longitude": 10.7211,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1250168638
+        ]
+    },
+    {
+        "key": "mantova",
+        "name": {
+            "EN": "Lakes of Mantua",
+            "DE": "Laghi di Mantova",
+            "FR": "Lacs de Mantoue",
+            "IT": "Laghi di Mantova"
+        },
+        "area": 4.378,
+        "ave_depth": 3,
+        "max_depth": 15.0,
+        "elevation": 19,
+        "latitude": 45.1633,
+        "longitude": 10.7752,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0223,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1305872055
+        ]
+    },
+    {
+        "key": "sylvensteinspeicher",
+        "name": {
+            "EN": "Sylvensteinspeicher",
+            "DE": "Sylvensteinspeicher",
+            "FR": "Sylvensteinspeicher",
+            "IT": "Sylvensteinspeicher"
+        },
+        "area": 3.879,
+        "ave_depth": "NA",
+        "max_depth": 27.0,
+        "elevation": 748,
+        "latitude": 47.5735,
+        "longitude": 11.527,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.1243,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "molveno",
+        "name": {
+            "EN": "Lake Molveno",
+            "DE": "Lago di Molveno",
+            "FR": "Lac de Molveno",
+            "IT": "Lago di Molveno"
+        },
+        "area": 3.225,
+        "ave_depth": 49.3,
+        "max_depth": 124.0,
+        "elevation": 845,
+        "latitude": 46.1249,
+        "longitude": 10.9597,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.1612,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1668181638,
+            1644832254
+        ]
+    },
+    {
+        "key": "castillon",
+        "name": {
+            "EN": "Lac de Castillon",
+            "DE": "Lac de Castillon",
+            "FR": "Lac de Castillon",
+            "IT": "Lac de Castillon"
+        },
+        "area": 4.829,
+        "ave_depth": "NA",
+        "max_depth": 100.0,
+        "elevation": 880,
+        "latitude": 43.9156,
+        "longitude": 6.5337,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.15,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "bohinj",
+        "name": {
+            "EN": "Lake Bohinj",
+            "DE": "Wocheiner See",
+            "FR": "Lac de Bohinj",
+            "IT": "Lago di Bohinj"
+        },
+        "area": 3.231,
+        "ave_depth": 30,
+        "max_depth": 45.0,
+        "elevation": 526,
+        "latitude": 46.2831,
+        "longitude": 13.8561,
+        "flags": [
+            "slovenian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0925,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1662623177
+        ]
+    },
+    {
+        "key": "roselend",
+        "name": {
+            "EN": "Lac de Roselend",
+            "DE": "Lac de Roselend",
+            "FR": "Lac de Roselend",
+            "IT": "Lac de Roselend"
+        },
+        "area": 3.069,
+        "ave_depth": "NA",
+        "max_depth": 130.0,
+        "elevation": 1557,
+        "latitude": 45.6818,
+        "longitude": 6.6229,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.187,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "plansee",
+        "name": {
+            "EN": "Plansee",
+            "DE": "Plansee",
+            "FR": "Plansee",
+            "IT": "Plansee"
+        },
+        "area": 3.014,
+        "ave_depth": 43,
+        "max_depth": 78.0,
+        "elevation": 976,
+        "latitude": 47.4743,
+        "longitude": 10.8131,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.1237,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1488889451,
+            1469981557
+        ]
+    },
+    {
+        "key": "rottachsee",
+        "name": {
+            "EN": "Rottachsee",
+            "DE": "Rottachsee",
+            "FR": "Rottachsee",
+            "IT": "Rottachsee"
+        },
+        "area": 2.828,
+        "ave_depth": 8.4,
+        "max_depth": 25.0,
+        "elevation": 850,
+        "latitude": 47.6458,
+        "longitude": 10.3867,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.023,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1726062284,
+            1364490537
+        ]
+    },
+    {
+        "key": "coiselet",
+        "name": {
+            "EN": "Lac de Coiselet",
+            "DE": "Lac de Coiselet",
+            "FR": "Lac de Coiselet",
+            "IT": "Lago di Coiselet"
+        },
+        "area": 3.133,
+        "ave_depth": 9.5,
+        "max_depth": 30.0,
+        "elevation": 304,
+        "latitude": 46.3181,
+        "longitude": 5.6068,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.036,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "sautet",
+        "name": {
+            "EN": "Lake Sautet",
+            "DE": "Lac du Sautet",
+            "FR": "Lac du Sautet",
+            "IT": "Lago del Sautet"
+        },
+        "area": 3.302,
+        "ave_depth": "NA",
+        "max_depth": 115.0,
+        "elevation": 765,
+        "latitude": 44.8019,
+        "longitude": 5.9509,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.1077,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "monate",
+        "name": {
+            "EN": "Monate Lake",
+            "DE": "Lago di Monate",
+            "FR": "Lac de Monate",
+            "IT": "Lago di Monate"
+        },
+        "area": 2.479,
+        "ave_depth": 18,
+        "max_depth": 36.0,
+        "elevation": 266,
+        "latitude": 45.7941,
+        "longitude": 8.6637,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.045,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "santagiustina",
+        "name": {
+            "EN": "Lago di Santa Giustina",
+            "DE": "Lago di Santa Giustina",
+            "FR": "Lac de Santa Giustina",
+            "IT": "Lago di Santa Giustina"
+        },
+        "area": 3.22,
+        "ave_depth": "NA",
+        "max_depth": 150.0,
+        "elevation": 530,
+        "latitude": 46.3705,
+        "longitude": 11.0508,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.18,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "cancano",
+        "name": {
+            "EN": "Lago di Cancano",
+            "DE": "Lago di Cancano",
+            "FR": "Lago di Cancano",
+            "IT": "Lago di Cancano"
+        },
+        "area": 2.59,
+        "ave_depth": "NA",
+        "max_depth": 136.0,
+        "elevation": 1902,
+        "latitude": 46.5258,
+        "longitude": 10.305,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.123,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "chevril",
+        "name": {
+            "EN": "Lac du Chevril",
+            "DE": "Lac du Chevril",
+            "FR": "Lac du Chevril",
+            "IT": "Lac du Chevril"
+        },
+        "area": 2.376,
+        "ave_depth": "NA",
+        "max_depth": 180.0,
+        "elevation": 1790,
+        "latitude": 45.485,
+        "longitude": 6.9367,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.235,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "chalain",
+        "name": {
+            "EN": "Lac de Chalain",
+            "DE": "Lac de Chalain",
+            "FR": "Lac de Chalain",
+            "IT": "Lac de Chalain"
+        },
+        "area": 2.273,
+        "ave_depth": 16.2,
+        "max_depth": 30.0,
+        "elevation": 486,
+        "latitude": 46.6705,
+        "longitude": 5.792,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.044,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "kleinerbrombachsee",
+        "name": {
+            "EN": "Kleiner Brombachsee",
+            "DE": "Kleiner Brombachsee",
+            "FR": "Kleiner Brombachsee",
+            "IT": "Kleiner Brombachsee"
+        },
+        "area": 2.467,
+        "ave_depth": "NA",
+        "max_depth": 13.4,
+        "elevation": 411,
+        "latitude": 49.1333,
+        "longitude": 10.8704,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.01291,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "esparron",
+        "name": {
+            "EN": "Lake of Esparron",
+            "DE": "Lac d'Esparron",
+            "FR": "Lac d'Esparron",
+            "IT": "Lac d'Esparron"
+        },
+        "area": 2.797,
+        "ave_depth": 20,
+        "max_depth": 55.0,
+        "elevation": 359,
+        "latitude": 43.7376,
+        "longitude": 5.944,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.08,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793908814
+        ]
+    },
+    {
+        "key": "altaussee",
+        "name": {
+            "EN": "Lake Altaussee",
+            "DE": "Altausseer See",
+            "FR": "Altausseer See",
+            "IT": "Altausseer See"
+        },
+        "area": 2.153,
+        "ave_depth": 35,
+        "max_depth": 73.0,
+        "elevation": 712,
+        "latitude": 47.6418,
+        "longitude": 13.7871,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0727,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "saintcassien",
+        "name": {
+            "EN": "Lac de Saint-Cassien",
+            "DE": "Lac de Saint-Cassien",
+            "FR": "Lac de Saint-Cassien",
+            "IT": "Lago di Saint-Cassien"
+        },
+        "area": 3.489,
+        "ave_depth": "NA",
+        "max_depth": 45.0,
+        "elevation": 147,
+        "latitude": 43.5803,
+        "longitude": 6.806,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.06,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1675762730
+        ]
+    },
+    {
+        "key": "gepatsch",
+        "name": {
+            "EN": "Gepatschspeicher",
+            "DE": "Gepatschspeicher",
+            "FR": "Gepatschspeicher",
+            "IT": "Gepatschspeicher"
+        },
+        "area": 2.455,
+        "ave_depth": 51.2,
+        "max_depth": 143.4,
+        "elevation": 1751,
+        "latitude": 46.9332,
+        "longitude": 10.7417,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.138,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "kolnbreinspeicher",
+        "name": {
+            "EN": "Kölnbreinspeicher",
+            "DE": "Kölnbreinspeicher",
+            "FR": "Kölnbreinspeicher",
+            "IT": "Kölnbreinspeicher"
+        },
+        "area": 2.35,
+        "ave_depth": 63.9,
+        "max_depth": 170.0,
+        "elevation": 1902,
+        "latitude": 47.0751,
+        "longitude": 13.3065,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.2,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "ledro",
+        "name": {
+            "EN": "Lake Ledro",
+            "DE": "Ledrosee",
+            "FR": "Lac de Ledro",
+            "IT": "Lago di Ledro"
+        },
+        "area": 2.172,
+        "ave_depth": 35,
+        "max_depth": 48.0,
+        "elevation": 655,
+        "latitude": 45.8777,
+        "longitude": 10.754,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.075775,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1598196998,
+            1608641793
+        ]
+    },
+    {
+        "key": "pilsensee",
+        "name": {
+            "EN": "Pilsensee",
+            "DE": "Pilsensee",
+            "FR": "Pilsensee",
+            "IT": "Pilsensee"
+        },
+        "area": 1.938,
+        "ave_depth": 9.3,
+        "max_depth": 17.1,
+        "elevation": 534,
+        "latitude": 48.025,
+        "longitude": 11.1899,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0181,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "mergozzo",
+        "name": {
+            "EN": "Lake Mergozzo",
+            "DE": "Lago di Mergozzo",
+            "FR": "Lac de Mergozzo",
+            "IT": "Lago di Mergozzo"
+        },
+        "area": 1.869,
+        "ave_depth": 45,
+        "max_depth": 74.0,
+        "elevation": 204,
+        "latitude": 45.9547,
+        "longitude": 8.4672,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.09,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "rothsee",
+        "name": {
+            "EN": "Rothsee",
+            "DE": "Rothsee",
+            "FR": "Rothsee",
+            "IT": "Rothsee"
+        },
+        "area": 2.107,
+        "ave_depth": "NA",
+        "max_depth": 15.4,
+        "elevation": 372,
+        "latitude": 49.2262,
+        "longitude": 11.1914,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0117,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "schlegeisspeicher",
+        "name": {
+            "EN": "Schlegeisspeicher",
+            "DE": "Schlegeisspeicher",
+            "FR": "Schlegeisspeicher",
+            "IT": "Schlegeisspeicher"
+        },
+        "area": 2.054,
+        "ave_depth": 61,
+        "max_depth": 116.0,
+        "elevation": 1782,
+        "latitude": 47.0243,
+        "longitude": 11.7095,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.1265,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1475097995
+        ]
+    },
+    {
+        "key": "steinberger",
+        "name": {
+            "EN": "Steinberger See",
+            "DE": "Steinberger See",
+            "FR": "Steinberger See",
+            "IT": "Steinberger See"
+        },
+        "area": 1.851,
+        "ave_depth": "NA",
+        "max_depth": 50.0,
+        "elevation": 364,
+        "latitude": 49.2813,
+        "longitude": 12.1602,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1310197547,
+            1688029259,
+            1626353118
+        ]
+    },
+    {
+        "key": "endine",
+        "name": {
+            "EN": "Lake Endine",
+            "DE": "Lago di Endine",
+            "FR": "Lac d'Endine",
+            "IT": "Lago di Endine"
+        },
+        "area": 2.2,
+        "ave_depth": 5.1,
+        "max_depth": 9.4,
+        "elevation": 334,
+        "latitude": 45.7754,
+        "longitude": 9.9396,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.01193,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "tauernmoossee",
+        "name": {
+            "EN": "Tauernmoossee",
+            "DE": "Tauernmoossee",
+            "FR": "Tauernmoossee",
+            "IT": "Tauernmoossee"
+        },
+        "area": 1.816,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 2018,
+        "latitude": 47.1514,
+        "longitude": 12.6438,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.057,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "sangiacomo",
+        "name": {
+            "EN": "Lago di San Giacomo di Fraele",
+            "DE": "Lago di San Giacomo di Fraele",
+            "FR": "Lago di San Giacomo di Fraele",
+            "IT": "Lago di San Giacomo di Fraele"
+        },
+        "area": 1.874,
+        "ave_depth": "NA",
+        "max_depth": 91.5,
+        "elevation": 1951,
+        "latitude": 46.5413,
+        "longitude": 10.2668,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.064,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "corlo",
+        "name": {
+            "EN": "Lago del Corlo",
+            "DE": "Lago del Corlo",
+            "FR": "Lac du Corlo",
+            "IT": "Lago del Corlo"
+        },
+        "area": 2.18,
+        "ave_depth": "NA",
+        "max_depth": 68.0,
+        "elevation": 268,
+        "latitude": 45.9594,
+        "longitude": 11.762,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0488,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "candia",
+        "name": {
+            "EN": "Lake Candia",
+            "DE": "Lago di Candia",
+            "FR": "Lago di Candia",
+            "IT": "Lago di Candia"
+        },
+        "area": 1.518,
+        "ave_depth": 4.7,
+        "max_depth": 7.7,
+        "elevation": 226,
+        "latitude": 45.3255,
+        "longitude": 7.9112,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.007,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "mooserboden",
+        "name": {
+            "EN": "Stausee Mooserboden",
+            "DE": "Stausee Mooserboden",
+            "FR": "Stausee Mooserboden",
+            "IT": "Stausee Mooserboden"
+        },
+        "area": 1.595,
+        "ave_depth": "NA",
+        "max_depth": 100.0,
+        "elevation": 2036,
+        "latitude": 47.1591,
+        "longitude": 12.7145,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0849,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1443216320,
+            1498339535,
+            1793912919
+        ]
+    },
+    {
+        "key": "luner",
+        "name": {
+            "EN": "Lünersee",
+            "DE": "Lünersee",
+            "FR": "Lac de Lün",
+            "IT": "Lünersee"
+        },
+        "area": 1.509,
+        "ave_depth": 67.2,
+        "max_depth": 139.0,
+        "elevation": 1970,
+        "latitude": 47.0536,
+        "longitude": 9.7546,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.156,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793917434
+        ]
+    },
+    {
+        "key": "durlassboden",
+        "name": {
+            "EN": "Speicher Durlaßboden",
+            "DE": "Speicher Durlaßboden",
+            "FR": "Réservoir de Durlaßboden",
+            "IT": "Speicher Durlaßboden"
+        },
+        "area": 1.685,
+        "ave_depth": 27.2,
+        "max_depth": 55.0,
+        "elevation": 1405,
+        "latitude": 47.2295,
+        "longitude": 12.1096,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0507,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "velenje",
+        "name": {
+            "EN": "Lake Velenje",
+            "DE": "Velenjsko jezero",
+            "FR": "Velenjsko jezero",
+            "IT": "Velenjsko jezero"
+        },
+        "area": 1.41,
+        "ave_depth": "NA",
+        "max_depth": 54.0,
+        "elevation": 363,
+        "latitude": 46.3762,
+        "longitude": 15.0884,
+        "flags": [
+            "slovenian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0305,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "federsee",
+        "name": {
+            "EN": "Federsee",
+            "DE": "Federsee",
+            "FR": "Lac Feder",
+            "IT": "Federsee"
+        },
+        "area": 1.433,
+        "ave_depth": 0.8,
+        "max_depth": 3.2,
+        "elevation": 578,
+        "latitude": 48.0847,
+        "longitude": 9.6304,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0011,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "wasserfallboden",
+        "name": {
+            "EN": "Stausee Wasserfallboden",
+            "DE": "Stausee Wasserfallboden",
+            "FR": "Stausee Wasserfallboden",
+            "IT": "Stausee Wasserfallboden"
+        },
+        "area": 1.451,
+        "ave_depth": "NA",
+        "max_depth": 98.0,
+        "elevation": 1612,
+        "latitude": 47.1861,
+        "longitude": 12.7192,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0939,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "keutschacher",
+        "name": {
+            "EN": "Keutschacher See",
+            "DE": "Keutschacher See",
+            "FR": "Keutschacher See",
+            "IT": "Keutschacher See"
+        },
+        "area": 1.408,
+        "ave_depth": 10.3,
+        "max_depth": 15.6,
+        "elevation": 506,
+        "latitude": 46.5856,
+        "longitude": 14.1606,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0136,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1647348935
+        ]
+    },
+    {
+        "key": "notredamecommiers",
+        "name": {
+            "EN": "Lac de Notre-Dame-de-Commiers",
+            "DE": "Lac de Notre-Dame-de-Commiers",
+            "FR": "Lac de Notre-Dame-de-Commiers",
+            "IT": "Lac de Notre-Dame-de-Commiers"
+        },
+        "area": 1.633,
+        "ave_depth": "NA",
+        "max_depth": 40.0,
+        "elevation": 363,
+        "latitude": 44.9902,
+        "longitude": 5.6887,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.034,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "ceresole",
+        "name": {
+            "EN": "Lago di Ceresole",
+            "DE": "Lago di Ceresole",
+            "FR": "Lago di Ceresole",
+            "IT": "Lago di Ceresole"
+        },
+        "area": 1.478,
+        "ave_depth": 23.2,
+        "max_depth": 44.7,
+        "elevation": 1556,
+        "latitude": 45.4331,
+        "longitude": 7.2223,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.034,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793918800,
+            1386926077
+        ]
+    },
+    {
+        "key": "nantua",
+        "name": {
+            "EN": "Lac de Nantua",
+            "DE": "Lac de Nantua",
+            "FR": "Lac de Nantua",
+            "IT": "Lago di Nantua"
+        },
+        "area": 1.399,
+        "ave_depth": 30.2,
+        "max_depth": 42.9,
+        "elevation": 475,
+        "latitude": 46.162,
+        "longitude": 5.5874,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0401,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "heiterwang",
+        "name": {
+            "EN": "Lake Heiterwang",
+            "DE": "Heiterwanger See",
+            "FR": "Heiterwanger See",
+            "IT": "Heiterwanger See"
+        },
+        "area": 1.37,
+        "ave_depth": 40,
+        "max_depth": 60.0,
+        "elevation": 976,
+        "latitude": 47.4569,
+        "longitude": 10.7742,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0553,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793906977
+        ]
+    },
+    {
+        "key": "placemoulin",
+        "name": {
+            "EN": "Lake Place-Moulin",
+            "DE": "Lago di Place-Moulin",
+            "FR": "Lago di Place-Moulin",
+            "IT": "Lago di Place-Moulin"
+        },
+        "area": 1.549,
+        "ave_depth": "NA",
+        "max_depth": 143.0,
+        "elevation": 1968,
+        "latitude": 45.9073,
+        "longitude": 7.5114,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.10778,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "silvrettareservoir",
+        "name": {
+            "EN": "Silvretta Reservoir",
+            "DE": "Silvretta-Stausee",
+            "FR": "Silvretta-Stausee",
+            "IT": "Silvretta-Stausee"
+        },
+        "area": 1.335,
+        "ave_depth": 26.5,
+        "max_depth": 46.8,
+        "elevation": 2030,
+        "latitude": 46.9066,
+        "longitude": 10.0934,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0386,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1500627920
+        ]
+    },
+    {
+        "key": "centrocadore",
+        "name": {
+            "EN": "Lago di Centro Cadore",
+            "DE": "Lago di Centro Cadore",
+            "FR": "Lac de Centro Cadore",
+            "IT": "Lago di Centro Cadore"
+        },
+        "area": 2.21,
+        "ave_depth": "NA",
+        "max_depth": 106.0,
+        "elevation": 683,
+        "latitude": 46.4527,
+        "longitude": 12.4126,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0675,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1556988323
+        ]
+    },
+    {
+        "key": "alserio",
+        "name": {
+            "EN": "Lake Alserio",
+            "DE": "Lago di Alserio",
+            "FR": "Lac d'Alserio",
+            "IT": "Lago di Alserio"
+        },
+        "area": 1.172,
+        "ave_depth": "NA",
+        "max_depth": 8.1,
+        "elevation": 262,
+        "latitude": 45.7854,
+        "longitude": 9.2133,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.00665,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "grandlaffrey",
+        "name": {
+            "EN": "Grand lac de Laffrey",
+            "DE": "Grand lac de Laffrey",
+            "FR": "Grand lac de Laffrey",
+            "IT": "Grand lac de Laffrey"
+        },
+        "area": 1.249,
+        "ave_depth": 24.5,
+        "max_depth": 39.3,
+        "elevation": 911,
+        "latitude": 45.0117,
+        "longitude": 5.7778,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0282,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1689625831
+        ]
+    },
+    {
+        "key": "klopein",
+        "name": {
+            "EN": "Lake Klopein",
+            "DE": "Klopeiner See",
+            "FR": "Klopeiner See",
+            "IT": "Klopeiner See"
+        },
+        "area": 1.147,
+        "ave_depth": 23,
+        "max_depth": 48.0,
+        "elevation": 446,
+        "latitude": 46.6044,
+        "longitude": 14.5829,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.02542,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1741086036,
+            1064226293
+        ]
+    },
+    {
+        "key": "sabbione",
+        "name": {
+            "EN": "Lago del Sabbione",
+            "DE": "Lago del Sabbione",
+            "FR": "Lago del Sabbione",
+            "IT": "Lago del Sabbione"
+        },
+        "area": 1.211,
+        "ave_depth": "NA",
+        "max_depth": 54.0,
+        "elevation": 2460,
+        "latitude": 46.4152,
+        "longitude": 8.3425,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.04483,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "zillergrundl",
+        "name": {
+            "EN": "Speicher Zillergründl",
+            "DE": "Speicher Zillergründl",
+            "FR": "Speicher Zillergründl",
+            "IT": "Speicher Zillergründl"
+        },
+        "area": 1.278,
+        "ave_depth": 67,
+        "max_depth": 118.0,
+        "elevation": 1787,
+        "latitude": 47.115,
+        "longitude": 12.0826,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0895,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "bissorte",
+        "name": {
+            "EN": "Lac de Bissorte",
+            "DE": "Lac de Bissorte",
+            "FR": "Lac de Bissorte",
+            "IT": "Lac de Bissorte"
+        },
+        "area": 1.165,
+        "ave_depth": "NA",
+        "max_depth": 61.0,
+        "elevation": 2082,
+        "latitude": 45.1715,
+        "longitude": 6.5759,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0395,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "titisee",
+        "name": {
+            "EN": "Titisee",
+            "DE": "Titisee",
+            "FR": "Titisee",
+            "IT": "Titisee"
+        },
+        "area": 1.13,
+        "ave_depth": 20.5,
+        "max_depth": 40.0,
+        "elevation": 846,
+        "latitude": 47.8928,
+        "longitude": 8.1458,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0225,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1323248514
+        ]
+    },
+    {
+        "key": "vernago",
+        "name": {
+            "EN": "Lago di Vernago",
+            "DE": "Vernagt-Stausee",
+            "FR": "Lac de Vernago",
+            "IT": "Lago di Vernago"
+        },
+        "area": 1.171,
+        "ave_depth": "NA",
+        "max_depth": 56.0,
+        "elevation": 1690,
+        "latitude": 46.7351,
+        "longitude": 10.8353,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.04393,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793912439,
+            1793910673
+        ]
+    },
+    {
+        "key": "zoggler",
+        "name": {
+            "EN": "Lake Zoccolo",
+            "DE": "Zoggler Stausee",
+            "FR": "Lac Zoccolo",
+            "IT": "Lago di Zoccolo"
+        },
+        "area": 1.205,
+        "ave_depth": "NA",
+        "max_depth": 98.5,
+        "elevation": 1141,
+        "latitude": 46.5349,
+        "longitude": 10.9748,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0335,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "sauris",
+        "name": {
+            "EN": "Lago di Sauris",
+            "DE": "Lago di Sauris",
+            "FR": "Lac de Sauris",
+            "IT": "Lago di Sauris"
+        },
+        "area": 1.357,
+        "ave_depth": 50.06,
+        "max_depth": 132.0,
+        "elevation": 977,
+        "latitude": 46.45,
+        "longitude": 12.7081,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.07,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "cavazzo",
+        "name": {
+            "EN": "Lake Cavazzo",
+            "DE": "Cavazzo-See",
+            "FR": "Lac de Cavazzo",
+            "IT": "Lago di Cavazzo"
+        },
+        "area": 1.226,
+        "ave_depth": 12,
+        "max_depth": 40.0,
+        "elevation": 191,
+        "latitude": 46.3294,
+        "longitude": 13.0755,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0144,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "grosserostersee",
+        "name": {
+            "EN": "Großer Ostersee",
+            "DE": "Großer Ostersee",
+            "FR": "Großer Ostersee",
+            "IT": "Großer Ostersee"
+        },
+        "area": 1.366,
+        "ave_depth": 9.38,
+        "max_depth": 29.7,
+        "elevation": 588,
+        "latitude": 47.7892,
+        "longitude": 11.2997,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.021,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "pierrechatel",
+        "name": {
+            "EN": "Lac de Pierre-Châtel",
+            "DE": "Lac de Pierre-Châtel",
+            "FR": "Lac de Pierre-Châtel",
+            "IT": "Lac de Pierre-Châtel"
+        },
+        "area": 0.989,
+        "ave_depth": 5,
+        "max_depth": 11.0,
+        "elevation": 930,
+        "latitude": 44.9732,
+        "longitude": 5.779,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.005,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "finstertalspeicher",
+        "name": {
+            "EN": "Finstertalspeicher",
+            "DE": "Finstertalspeicher",
+            "FR": "Finstertalspeicher",
+            "IT": "Finstertalspeicher"
+        },
+        "area": 1.018,
+        "ave_depth": "NA",
+        "max_depth": 150.0,
+        "elevation": 2322,
+        "latitude": 47.193,
+        "longitude": 11.026,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.06,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "malgabissina",
+        "name": {
+            "EN": "Lago di Malga Bissina",
+            "DE": "Lago di Malga Bissina",
+            "FR": "Lac de Malga Bissina",
+            "IT": "Lago di Malga Bissina"
+        },
+        "area": 1.08,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 1780,
+        "latitude": 46.0613,
+        "longitude": 10.5258,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.061,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "mindelsee",
+        "name": {
+            "EN": "Mindelsee",
+            "DE": "Mindelsee",
+            "FR": "Mindelsee",
+            "IT": "Mindelsee"
+        },
+        "area": 1.038,
+        "ave_depth": 8.5,
+        "max_depth": 13.5,
+        "elevation": 409,
+        "latitude": 47.7547,
+        "longitude": 9.0197,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.00874,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "remoray",
+        "name": {
+            "EN": "Lac de Remoray",
+            "DE": "Lac de Remoray",
+            "FR": "Lac de Remoray",
+            "IT": "Lac de Remoray"
+        },
+        "area": 0.98,
+        "ave_depth": "NA",
+        "max_depth": 27.0,
+        "elevation": 850,
+        "latitude": 46.7714,
+        "longitude": 6.2643,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.009,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "chambon",
+        "name": {
+            "EN": "Lac du Chambon",
+            "DE": "Lac du Chambon",
+            "FR": "Lac du Chambon",
+            "IT": "Lac du Chambon"
+        },
+        "area": 1.167,
+        "ave_depth": "NA",
+        "max_depth": 40.0,
+        "elevation": 1040,
+        "latitude": 45.0426,
+        "longitude": 6.1506,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.054,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "walchsee",
+        "name": {
+            "EN": "Walchsee",
+            "DE": "Walchsee",
+            "FR": "Walchsee",
+            "IT": "Walchsee"
+        },
+        "area": 0.952,
+        "ave_depth": 12,
+        "max_depth": 21.2,
+        "elevation": 655,
+        "latitude": 47.6459,
+        "longitude": 12.3247,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0118,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1249045137
+        ]
+    },
+    {
+        "key": "levico",
+        "name": {
+            "EN": "Lago di Levico",
+            "DE": "Lago di Levico",
+            "FR": "Lac de Levico",
+            "IT": "Lago di Levico"
+        },
+        "area": 1.089,
+        "ave_depth": 11.1,
+        "max_depth": 38.0,
+        "elevation": 440,
+        "latitude": 46.0177,
+        "longitude": 11.2733,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.012942,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "mis",
+        "name": {
+            "EN": "Lago del Mis",
+            "DE": "Lago del Mis",
+            "FR": "Lac du Mis",
+            "IT": "Lago del Mis"
+        },
+        "area": 1.218,
+        "ave_depth": "NA",
+        "max_depth": 88.0,
+        "elevation": 427,
+        "latitude": 46.1725,
+        "longitude": 12.0573,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0367,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "aviglianasgreat",
+        "name": {
+            "EN": "Lago Grande di Avigliana",
+            "DE": "Lago Grande di Avigliana",
+            "FR": "Lago Grande di Avigliana",
+            "IT": "Lago Grande di Avigliana"
+        },
+        "area": 0.894,
+        "ave_depth": 19.5,
+        "max_depth": 26.0,
+        "elevation": 346,
+        "latitude": 45.0656,
+        "longitude": 7.3874,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0178,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "vilstalsee",
+        "name": {
+            "EN": "Vilstalsee",
+            "DE": "Vilstalsee",
+            "FR": "Vilstalsee",
+            "IT": "Vilstalsee"
+        },
+        "area": 0.888,
+        "ave_depth": 1.5,
+        "max_depth": 4.2,
+        "elevation": 399,
+        "latitude": 48.5676,
+        "longitude": 12.5859,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0012,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "alpegeradam",
+        "name": {
+            "EN": "Lago di Alpe Gera",
+            "DE": "Lago di Alpe Gera",
+            "FR": "Lago di Alpe Gera",
+            "IT": "Lago di Alpe Gera"
+        },
+        "area": 1.0,
+        "ave_depth": "NA",
+        "max_depth": 160.0,
+        "elevation": 2125,
+        "latitude": 46.3236,
+        "longitude": 9.9514,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0681,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "montespluga",
+        "name": {
+            "EN": "Lake Montespluga",
+            "DE": "Lago di Montespluga",
+            "FR": "Lago di Montespluga",
+            "IT": "Lago di Montespluga"
+        },
+        "area": 0.938,
+        "ave_depth": "NA",
+        "max_depth": 67.0,
+        "elevation": 1908,
+        "latitude": 46.4792,
+        "longitude": 9.348,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.032,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "cavedine",
+        "name": {
+            "EN": "Lago di Cavedine",
+            "DE": "Lago di Cavedine",
+            "FR": "Lago di Cavedine",
+            "IT": "Lago di Cavedine"
+        },
+        "area": 0.935,
+        "ave_depth": 24.25,
+        "max_depth": 50.4,
+        "elevation": 241,
+        "latitude": 46.0012,
+        "longitude": 10.9506,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.024492,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "belviso",
+        "name": {
+            "EN": "Lago di Belviso",
+            "DE": "Lago di Belviso",
+            "FR": "Lago di Belviso",
+            "IT": "Lago di Belviso"
+        },
+        "area": 0.955,
+        "ave_depth": "NA",
+        "max_depth": 120.0,
+        "elevation": 1485,
+        "latitude": 46.0912,
+        "longitude": 10.1316,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.05,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "alpsee",
+        "name": {
+            "EN": "Alpsee",
+            "DE": "Alpsee",
+            "FR": "Alpsee",
+            "IT": "Alpsee"
+        },
+        "area": 0.889,
+        "ave_depth": 27.9,
+        "max_depth": 62.0,
+        "elevation": 814,
+        "latitude": 47.5489,
+        "longitude": 10.7223,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.02451,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1528243065
+        ]
+    },
+    {
+        "key": "haidersee",
+        "name": {
+            "EN": "Lago della Muta",
+            "DE": "Haidersee",
+            "FR": "Lago della Muta",
+            "IT": "Lago della Muta"
+        },
+        "area": 0.864,
+        "ave_depth": 7.6,
+        "max_depth": 15.0,
+        "elevation": 1450,
+        "latitude": 46.7536,
+        "longitude": 10.5315,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.006,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793871744
+        ]
+    },
+    {
+        "key": "hartsee",
+        "name": {
+            "EN": "Hartsee",
+            "DE": "Hartsee",
+            "FR": "Hartsee",
+            "IT": "Hartsee"
+        },
+        "area": 0.879,
+        "ave_depth": "NA",
+        "max_depth": 39.1,
+        "elevation": 525,
+        "latitude": 47.9281,
+        "longitude": 12.3664,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.01547,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "tramonti",
+        "name": {
+            "EN": "Tramonti Lake",
+            "DE": "Tramontisee",
+            "FR": "Lac de Tramonti",
+            "IT": "Lago di Tramonti"
+        },
+        "area": 1.199,
+        "ave_depth": 15.63,
+        "max_depth": 70.2,
+        "elevation": 313,
+        "latitude": 46.2557,
+        "longitude": 12.7506,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.025,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "petichet",
+        "name": {
+            "EN": "Lac de Pétichet",
+            "DE": "Lac de Pétichet",
+            "FR": "Lac de Pétichet",
+            "IT": "Lac de Pétichet"
+        },
+        "area": 0.812,
+        "ave_depth": 10.7,
+        "max_depth": 19.2,
+        "elevation": 923,
+        "latitude": 44.9897,
+        "longitude": 5.7793,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0087,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "vaivre",
+        "name": {
+            "EN": "Lac de Vesoul-Vaivre",
+            "DE": "Lac de Vesoul-Vaivre",
+            "FR": "Lac de Vesoul-Vaivre",
+            "IT": "Lac de Vesoul-Vaivre"
+        },
+        "area": 0.867,
+        "ave_depth": 2,
+        "max_depth": 2.2,
+        "elevation": 212,
+        "latitude": 47.6348,
+        "longitude": 6.1153,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0017,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "langsee",
+        "name": {
+            "EN": "Längsee",
+            "DE": "Längsee",
+            "FR": "Längsee",
+            "IT": "Längsee"
+        },
+        "area": 0.769,
+        "ave_depth": 13,
+        "max_depth": 21.4,
+        "elevation": 550,
+        "latitude": 46.7899,
+        "longitude": 14.4257,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0092,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1743321608
+        ]
+    },
+    {
+        "key": "abtsdorfer",
+        "name": {
+            "EN": "Abtsdorfer See",
+            "DE": "Abtsdorfer See",
+            "FR": "Abtsdorfer See",
+            "IT": "Abtsdorfer See"
+        },
+        "area": 0.794,
+        "ave_depth": 11.2,
+        "max_depth": 20.0,
+        "elevation": 426,
+        "latitude": 47.9105,
+        "longitude": 12.9095,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.00942,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "pelhamer",
+        "name": {
+            "EN": "Pelhamer See",
+            "DE": "Pelhamer See",
+            "FR": "Pelhamer See",
+            "IT": "Pelhamer See"
+        },
+        "area": 0.719,
+        "ave_depth": "NA",
+        "max_depth": 21.3,
+        "elevation": 530,
+        "latitude": 47.9343,
+        "longitude": 12.3507,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.006757,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "devero",
+        "name": {
+            "EN": "Lake Devero",
+            "DE": "Lago di Devero",
+            "FR": "Lago di Devero",
+            "IT": "Lago di Devero"
+        },
+        "area": 0.909,
+        "ave_depth": 20,
+        "max_depth": 40.0,
+        "elevation": 1856,
+        "latitude": 46.3412,
+        "longitude": 8.2953,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.016,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "barcis",
+        "name": {
+            "EN": "Lago di Barcis",
+            "DE": "Lago di Barcis",
+            "FR": "Lago di Barcis",
+            "IT": "Lago di Barcis"
+        },
+        "area": 0.85,
+        "ave_depth": "NA",
+        "max_depth": 45.0,
+        "elevation": 402,
+        "latitude": 46.1886,
+        "longitude": 12.5625,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.01359,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1257249724
+        ]
+    },
+    {
+        "key": "alm",
+        "name": {
+            "EN": "Almsee",
+            "DE": "Almsee",
+            "FR": "Almsee",
+            "IT": "Almsee"
+        },
+        "area": 0.85,
+        "ave_depth": 2.5,
+        "max_depth": 5.0,
+        "elevation": 589,
+        "latitude": 47.7555,
+        "longitude": 13.9589,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0021,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "dobrareservoir",
+        "name": {
+            "EN": "Stausee Dobra",
+            "DE": "Stausee Dobra",
+            "FR": "Stausee Dobra",
+            "IT": "Stausee Dobra"
+        },
+        "area": 1.398,
+        "ave_depth": "NA",
+        "max_depth": 50.0,
+        "elevation": 438,
+        "latitude": 48.5933,
+        "longitude": 15.3878,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.02,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "morto",
+        "name": {
+            "EN": "Lake of Morto",
+            "DE": "Lago Morto",
+            "FR": "Lago Morto",
+            "IT": "Lago Morto"
+        },
+        "area": 0.727,
+        "ave_depth": "NA",
+        "max_depth": 56.0,
+        "elevation": 276,
+        "latitude": 46.0619,
+        "longitude": 12.3228,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0237,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "abbaye",
+        "name": {
+            "EN": "Lac de l'Abbaye",
+            "DE": "Lac de l'Abbaye",
+            "FR": "Lac de l'Abbaye",
+            "IT": "Lac de l'Abbaye"
+        },
+        "area": 0.826,
+        "ave_depth": 9.5,
+        "max_depth": 19.5,
+        "elevation": 879,
+        "latitude": 46.5305,
+        "longitude": 5.9123,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0058,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "wiestalstausee",
+        "name": {
+            "EN": "Wiestalstausee",
+            "DE": "Wiestalstausee",
+            "FR": "Wiestalstausee",
+            "IT": "Wiestalstausee"
+        },
+        "area": 0.939,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 554,
+        "latitude": 47.7477,
+        "longitude": 13.1697,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0075,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "sobothreservoir",
+        "name": {
+            "EN": "Soboth Reservoir",
+            "DE": "Stausee Soboth",
+            "FR": "Stausee Soboth",
+            "IT": "Stausee Soboth"
+        },
+        "area": 0.902,
+        "ave_depth": "NA",
+        "max_depth": 80.0,
+        "elevation": 1076,
+        "latitude": 46.686,
+        "longitude": 15.0284,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.023,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "ilay",
+        "name": {
+            "EN": "Lac d'Ilay",
+            "DE": "Lac d'Ilay",
+            "FR": "Lac d'Ilay",
+            "IT": "Lac d'Ilay"
+        },
+        "area": 0.737,
+        "ave_depth": 10,
+        "max_depth": 32.0,
+        "elevation": 774,
+        "latitude": 46.6246,
+        "longitude": 5.8957,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0077,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "druzmirje",
+        "name": {
+            "EN": "Lake Družmirje",
+            "DE": "Družmirsko jezero",
+            "FR": "Družmirsko jezero",
+            "IT": "Družmirsko jezero"
+        },
+        "area": 0.695,
+        "ave_depth": 24,
+        "max_depth": 87.0,
+        "elevation": 360,
+        "latitude": 46.3778,
+        "longitude": 15.0634,
+        "flags": [
+            "slovenian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0153,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "caselva",
+        "name": {
+            "EN": "Lake Ca' Selva",
+            "DE": "Lago di Ca' Selva",
+            "FR": "Lago di Ca' Selva",
+            "IT": "Lago di Ca' Selva"
+        },
+        "area": 0.99,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 494,
+        "latitude": 46.263,
+        "longitude": 12.6931,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.042,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "bassinflumet",
+        "name": {
+            "EN": "Lac du Flumet",
+            "DE": "Lac du Flumet",
+            "FR": "Lac du Flumet",
+            "IT": "Lac du Flumet"
+        },
+        "area": 0.639,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 490,
+        "latitude": 45.3812,
+        "longitude": 6.06,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0047,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "girotte",
+        "name": {
+            "EN": "Lac de la Girotte",
+            "DE": "Lac de la Girotte",
+            "FR": "Lac de la Girotte",
+            "IT": "Lac de la Girotte"
+        },
+        "area": 0.64,
+        "ave_depth": "NA",
+        "max_depth": 134.0,
+        "elevation": 1750,
+        "latitude": 45.7594,
+        "longitude": 6.6492,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.051,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "kruthwildenstein",
+        "name": {
+            "EN": "Lac de Kruth-Wildenstein",
+            "DE": "Lac de Kruth-Wildenstein",
+            "FR": "Lac de Kruth-Wildenstein",
+            "IT": "Lac de Kruth-Wildenstein"
+        },
+        "area": 0.738,
+        "ave_depth": "NA",
+        "max_depth": 35.0,
+        "elevation": 545,
+        "latitude": 47.9554,
+        "longitude": 6.9569,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.012,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "grandclairvaux",
+        "name": {
+            "EN": "Grand lac de Clairvaux",
+            "DE": "Grand lac de Clairvaux",
+            "FR": "Grand lac de Clairvaux",
+            "IT": "Grand lac de Clairvaux"
+        },
+        "area": 0.627,
+        "ave_depth": 7.8,
+        "max_depth": 15.0,
+        "elevation": 526,
+        "latitude": 46.5661,
+        "longitude": 5.7489,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.005,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "hintersee",
+        "name": {
+            "EN": "Hintersee",
+            "DE": "Hintersee",
+            "FR": "Hintersee",
+            "IT": "Hintersee"
+        },
+        "area": 0.661,
+        "ave_depth": 9.3,
+        "max_depth": 22.0,
+        "elevation": 685,
+        "latitude": 47.7477,
+        "longitude": 13.2478,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0087,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "piccoloavigliana",
+        "name": {
+            "EN": "Lago Piccolo di Avigliana",
+            "DE": "Lago Piccolo di Avigliana",
+            "FR": "Lago Piccolo di Avigliana",
+            "IT": "Lago Piccolo di Avigliana"
+        },
+        "area": 0.591,
+        "ave_depth": 7.7,
+        "max_depth": 12.0,
+        "elevation": 356,
+        "latitude": 45.054,
+        "longitude": 7.3916,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0045,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "morasco",
+        "name": {
+            "EN": "Lago di Morasco",
+            "DE": "Lago di Morasco",
+            "FR": "Lac de Morasco",
+            "IT": "Lago di Morasco"
+        },
+        "area": 0.621,
+        "ave_depth": "NA",
+        "max_depth": 50.0,
+        "elevation": 1815,
+        "latitude": 46.4255,
+        "longitude": 8.3955,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0184,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "langburgner",
+        "name": {
+            "EN": "Langbürgner See",
+            "DE": "Langbürgner See",
+            "FR": "Langbürgner See",
+            "IT": "Langbürgner See"
+        },
+        "area": 0.962,
+        "ave_depth": 9.1,
+        "max_depth": 37.3,
+        "elevation": 530,
+        "latitude": 47.9028,
+        "longitude": 12.3501,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.00909,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "montpezat",
+        "name": {
+            "EN": "Lac de Montpezat",
+            "DE": "Lac de Montpezat",
+            "FR": "Lac de Montpezat",
+            "IT": "Lac de Montpezat"
+        },
+        "area": 0.629,
+        "ave_depth": "NA",
+        "max_depth": 40.0,
+        "elevation": 400,
+        "latitude": 43.7401,
+        "longitude": 6.0828,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0185,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "arno",
+        "name": {
+            "EN": "Lake of Arno",
+            "DE": "Lago d'Arno",
+            "FR": "Lago d'Arno",
+            "IT": "Lago d'Arno"
+        },
+        "area": 0.715,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 1817,
+        "latitude": 46.0458,
+        "longitude": 10.4365,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0228,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "igelsbachsee",
+        "name": {
+            "EN": "Igelsbachsee",
+            "DE": "Igelsbachsee",
+            "FR": "Igelsbachsee",
+            "IT": "Igelsbachsee"
+        },
+        "area": 0.825,
+        "ave_depth": "NA",
+        "max_depth": 12.0,
+        "elevation": 411,
+        "latitude": 49.148,
+        "longitude": 10.9,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0044,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "toblino",
+        "name": {
+            "EN": "Lago di Toblino",
+            "DE": "Tobliner See",
+            "FR": "Lac de Toblino",
+            "IT": "Lago di Toblino"
+        },
+        "area": 0.708,
+        "ave_depth": 8,
+        "max_depth": 14.0,
+        "elevation": 245,
+        "latitude": 46.0529,
+        "longitude": 10.9644,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0059,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "piano",
+        "name": {
+            "EN": "Piano Lake",
+            "DE": "Lago di Piano",
+            "FR": "Lago di Piano",
+            "IT": "Lago di Piano"
+        },
+        "area": 0.617,
+        "ave_depth": "NA",
+        "max_depth": 13.0,
+        "elevation": 276,
+        "latitude": 46.0381,
+        "longitude": 9.1631,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "illmensee",
+        "name": {
+            "EN": "Illmensee",
+            "DE": "Illmensee",
+            "FR": "Illmensee",
+            "IT": "Illmensee"
+        },
+        "area": 0.655,
+        "ave_depth": 9.2,
+        "max_depth": 16.5,
+        "elevation": 691,
+        "latitude": 47.8573,
+        "longitude": 9.3817,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.005945,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "erlaufsee",
+        "name": {
+            "EN": "Erlaufsee",
+            "DE": "Erlaufsee",
+            "FR": "Erlaufsee",
+            "IT": "Erlaufsee"
+        },
+        "area": 0.602,
+        "ave_depth": 21.2,
+        "max_depth": 38.0,
+        "elevation": 827,
+        "latitude": 47.7926,
+        "longitude": 15.2714,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.012296,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1622527715
+        ]
+    },
+    {
+        "key": "neufeldersee",
+        "name": {
+            "EN": "Neufelder See",
+            "DE": "Neufelder See",
+            "FR": "Neufelder See",
+            "IT": "Neufelder See"
+        },
+        "area": 0.617,
+        "ave_depth": "NA",
+        "max_depth": 23.0,
+        "elevation": 223,
+        "latitude": 47.874,
+        "longitude": 16.3874,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "pressegg",
+        "name": {
+            "EN": "Lake Pressegg",
+            "DE": "Pressegger See",
+            "FR": "Pressegger See",
+            "IT": "Pressegger See"
+        },
+        "area": 0.562,
+        "ave_depth": 3,
+        "max_depth": 13.7,
+        "elevation": 560,
+        "latitude": 46.6261,
+        "longitude": 13.4414,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0019,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1793871943,
+            1793872007
+        ]
+    },
+    {
+        "key": "verney",
+        "name": {
+            "EN": "Lac du Verney",
+            "DE": "Lac du Verney",
+            "FR": "Lac du Verney",
+            "IT": "Lac du Verney"
+        },
+        "area": 0.671,
+        "ave_depth": "NA",
+        "max_depth": 42.0,
+        "elevation": 768,
+        "latitude": 45.1383,
+        "longitude": 6.0468,
+        "flags": [
+            "french"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0154,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "zufrittsee",
+        "name": {
+            "EN": "Lake Gioveretto",
+            "DE": "Zufrittsee",
+            "FR": "Lago di Gioveretto",
+            "IT": "Lago di Gioveretto"
+        },
+        "area": 0.653,
+        "ave_depth": "NA",
+        "max_depth": 83.0,
+        "elevation": 1852,
+        "latitude": 46.5038,
+        "longitude": 10.7216,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.019,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1601902239
+        ]
+    },
+    {
+        "key": "paneveggio",
+        "name": {
+            "EN": "Lago di Forte Buso",
+            "DE": "Lago di Forte Buso",
+            "FR": "Lago di Forte Buso",
+            "IT": "Lago di Forte Buso"
+        },
+        "area": 0.727,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 1450,
+        "latitude": 46.3015,
+        "longitude": 11.711,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0321,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "barmsee",
+        "name": {
+            "EN": "Barmsee",
+            "DE": "Barmsee",
+            "FR": "Barmsee",
+            "IT": "Barmsee"
+        },
+        "area": 0.549,
+        "ave_depth": 16.5,
+        "max_depth": 30.6,
+        "elevation": 885,
+        "latitude": 47.5,
+        "longitude": 11.2474,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.00907,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "brugneto",
+        "name": {
+            "EN": "Lake of Brugneto",
+            "DE": "Lago del Brugneto",
+            "FR": "Lago del Brugneto",
+            "IT": "Lago del Brugneto"
+        },
+        "area": 0.931,
+        "ave_depth": "NA",
+        "max_depth": 70.0,
+        "elevation": 777,
+        "latitude": 44.5422,
+        "longitude": 9.1877,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.02513,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "rossa",
+        "name": {
+            "EN": "Lake Rossa",
+            "DE": "Lago della Rossa",
+            "FR": "Lago della Rossa",
+            "IT": "Lago della Rossa"
+        },
+        "area": 0.562,
+        "ave_depth": 17.2,
+        "max_depth": "NA",
+        "elevation": 2718,
+        "latitude": 45.2688,
+        "longitude": 7.144,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.00826,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "agaro",
+        "name": {
+            "EN": "Lago di Agaro",
+            "DE": "Lago di Agaro",
+            "FR": "Lago di Agaro",
+            "IT": "Lago di Agaro"
+        },
+        "area": 0.611,
+        "ave_depth": "NA",
+        "max_depth": 50.0,
+        "elevation": 1596,
+        "latitude": 46.3002,
+        "longitude": 8.3035,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.02,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "vilsalpsee",
+        "name": {
+            "EN": "Vilsalpsee",
+            "DE": "Vilsalpsee",
+            "FR": "Vilsalpsee",
+            "IT": "Vilsalpsee"
+        },
+        "area": 0.561,
+        "ave_depth": 15,
+        "max_depth": 30.0,
+        "elevation": 1165,
+        "latitude": 47.4637,
+        "longitude": 10.5041,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.008583,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "weitsee",
+        "name": {
+            "EN": "Weitsee",
+            "DE": "Weitsee",
+            "FR": "Weitsee",
+            "IT": "Weitsee"
+        },
+        "area": 0.56,
+        "ave_depth": 3.5,
+        "max_depth": 9.3,
+        "elevation": 753,
+        "latitude": 47.6838,
+        "longitude": 12.5623,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.002217,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "predil",
+        "name": {
+            "EN": "Lake Predil",
+            "DE": "Raibler See",
+            "FR": "Lac du Predil",
+            "IT": "Lago del Predil"
+        },
+        "area": 0.593,
+        "ave_depth": "NA",
+        "max_depth": 27.0,
+        "elevation": 969,
+        "latitude": 46.4207,
+        "longitude": 13.5657,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "obersee",
+        "name": {
+            "EN": "Obersee",
+            "DE": "Obersee",
+            "FR": "Obersee",
+            "IT": "Obersee"
+        },
+        "area": 0.545,
+        "ave_depth": 29.6,
+        "max_depth": 51.0,
+        "elevation": 613,
+        "latitude": 47.516,
+        "longitude": 12.9879,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.016855,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "fedaia",
+        "name": {
+            "EN": "Lake Fedaia",
+            "DE": "Fedaiasee",
+            "FR": "Lac de Fedaia",
+            "IT": "Lago di Fedaia"
+        },
+        "area": 0.589,
+        "ave_depth": "NA",
+        "max_depth": 57.0,
+        "elevation": 2053,
+        "latitude": 46.459,
+        "longitude": 11.8697,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0167,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "olginate",
+        "name": {
+            "EN": "Lake Olginate",
+            "DE": "Lago di Olginate",
+            "FR": "Lago di Olginate",
+            "IT": "Lago di Olginate"
+        },
+        "area": 0.577,
+        "ave_depth": "NA",
+        "max_depth": 7.0,
+        "elevation": 200,
+        "latitude": 45.7984,
+        "longitude": 9.4211,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "offensee",
+        "name": {
+            "EN": "Offensee",
+            "DE": "Offensee",
+            "FR": "Offensee",
+            "IT": "Offensee"
+        },
+        "area": 0.537,
+        "ave_depth": 19,
+        "max_depth": 38.0,
+        "elevation": 649,
+        "latitude": 47.7543,
+        "longitude": 13.8392,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0105,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "chiotas",
+        "name": {
+            "EN": "Lago del Chiotas",
+            "DE": "Lago del Chiotas",
+            "FR": "Lago del Chiotas",
+            "IT": "Lago del Chiotas"
+        },
+        "area": 0.539,
+        "ave_depth": "NA",
+        "max_depth": 120.0,
+        "elevation": 1978,
+        "latitude": 44.1663,
+        "longitude": 7.3323,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.03,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "rottauensee",
+        "name": {
+            "EN": "Rottauensee",
+            "DE": "Rottauensee",
+            "FR": "Rottauensee",
+            "IT": "Rottauensee"
+        },
+        "area": 0.535,
+        "ave_depth": "NA",
+        "max_depth": 2.1,
+        "elevation": 381,
+        "latitude": 48.4222,
+        "longitude": 12.8918,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0008,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "vorderergosausee",
+        "name": {
+            "EN": "Vorderer Gosausee",
+            "DE": "Vorderer Gosausee",
+            "FR": "Vorderer Gosausee",
+            "IT": "Vorderer Gosausee"
+        },
+        "area": 0.571,
+        "ave_depth": 35,
+        "max_depth": 69.0,
+        "elevation": 933,
+        "latitude": 47.5278,
+        "longitude": 13.508,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0247,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "truzzo",
+        "name": {
+            "EN": "Lago del Truzzo",
+            "DE": "Lago del Truzzo",
+            "FR": "Lago del Truzzo",
+            "IT": "Lago del Truzzo"
+        },
+        "area": 0.622,
+        "ave_depth": "NA",
+        "max_depth": 104.0,
+        "elevation": 2080,
+        "latitude": 46.3644,
+        "longitude": 9.3155,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.014,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "fimon",
+        "name": {
+            "EN": "Lago di Fimon",
+            "DE": "Lago di Fimon",
+            "FR": "Lago di Fimon",
+            "IT": "Lago di Fimon"
+        },
+        "area": 0.573,
+        "ave_depth": 2,
+        "max_depth": 3.9,
+        "elevation": 23,
+        "latitude": 45.4713,
+        "longitude": 11.5438,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "spullersee",
+        "name": {
+            "EN": "Spullersee",
+            "DE": "Spullersee",
+            "FR": "Spullersee",
+            "IT": "Spullersee"
+        },
+        "area": 0.558,
+        "ave_depth": 23,
+        "max_depth": 56.0,
+        "elevation": 1823,
+        "latitude": 47.1572,
+        "longitude": 10.0777,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0169,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "hofstatter",
+        "name": {
+            "EN": "Hofstätter See",
+            "DE": "Hofstätter See",
+            "FR": "Hofstätter See",
+            "IT": "Hofstätter See"
+        },
+        "area": 0.528,
+        "ave_depth": 2.1,
+        "max_depth": 3.5,
+        "elevation": 490,
+        "latitude": 47.8999,
+        "longitude": 12.1714,
+        "flags": [
+            "german"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.00114,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "serru",
+        "name": {
+            "EN": "Serrù Lake",
+            "DE": "Serrù-See",
+            "FR": "Lago Serrù",
+            "IT": "Lago Serrù"
+        },
+        "area": 0.497,
+        "ave_depth": "NA",
+        "max_depth": 42.0,
+        "elevation": 2275,
+        "latitude": 45.4592,
+        "longitude": 7.1258,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.014,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1511000462
+        ]
+    },
+    {
+        "key": "pianpalu",
+        "name": {
+            "EN": "Lake Pian Palù",
+            "DE": "Lago di Pian Palù",
+            "FR": "Lago di Pian Palù",
+            "IT": "Lago di Pian Palù"
+        },
+        "area": 0.535,
+        "ave_depth": "NA",
+        "max_depth": 50.0,
+        "elevation": 1790,
+        "latitude": 46.3334,
+        "longitude": 10.6068,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0155,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "valvestino",
+        "name": {
+            "EN": "Lake Valvestino",
+            "DE": "Lago di Valvestino",
+            "FR": "Lac de Valvestino",
+            "IT": "Lago di Valvestino"
+        },
+        "area": 1.039,
+        "ave_depth": "NA",
+        "max_depth": 38.0,
+        "elevation": 503,
+        "latitude": 45.7234,
+        "longitude": 10.6106,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.05225,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "montorfano",
+        "name": {
+            "EN": "Lago di Montorfano",
+            "DE": "Lago di Montorfano",
+            "FR": "Lago di Montorfano",
+            "IT": "Lago di Montorfano"
+        },
+        "area": 0.466,
+        "ave_depth": 4,
+        "max_depth": 6.8,
+        "elevation": 414,
+        "latitude": 45.7826,
+        "longitude": 9.1382,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0018,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "toplitz",
+        "name": {
+            "EN": "Lake Toplitz",
+            "DE": "Toplitzsee",
+            "FR": "Lac Toplitz",
+            "IT": "Lago Toplitz"
+        },
+        "area": 0.553,
+        "ave_depth": 62,
+        "max_depth": 103.0,
+        "elevation": 718,
+        "latitude": 47.6439,
+        "longitude": 13.9281,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0337,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "neves",
+        "name": {
+            "EN": "Lago di Neves",
+            "DE": "Neves-Stausee",
+            "FR": "Lac de Neves",
+            "IT": "Lago di Neves"
+        },
+        "area": 0.495,
+        "ave_depth": "NA",
+        "max_depth": 93.0,
+        "elevation": 1856,
+        "latitude": 46.9464,
+        "longitude": 11.7816,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.01446,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "val",
+        "name": {
+            "EN": "Lac du Val",
+            "DE": "Lac du Val",
+            "FR": "Lac du Val",
+            "IT": "Lac du Val"
+        },
+        "area": 0.498,
+        "ave_depth": 25,
+        "max_depth": 35.0,
+        "elevation": 520,
+        "latitude": 46.626,
+        "longitude": 5.8142,
+        "flags": [
+            "french"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": "NA",
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "hintersteiner",
+        "name": {
+            "EN": "Hintersteiner See",
+            "DE": "Hintersteiner See",
+            "FR": "Hintersteiner See",
+            "IT": "Hintersteiner See"
+        },
+        "area": 0.51,
+        "ave_depth": 13,
+        "max_depth": 35.0,
+        "elevation": 882,
+        "latitude": 47.5409,
+        "longitude": 12.2143,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.0074,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "eixendorfer",
+        "name": {
+            "EN": "Eixendorfer See",
+            "DE": "Eixendorfer See",
+            "FR": "Eixendorfer See",
+            "IT": "Eixendorfer See"
+        },
+        "area": 1.098,
+        "ave_depth": "NA",
+        "max_depth": 22.0,
+        "elevation": 430,
+        "latitude": 49.3479,
+        "longitude": 12.4455,
+        "flags": [
+            "german"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.0050661,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1298716737
+        ]
+    },
+    {
+        "key": "schwarzensee",
+        "name": {
+            "EN": "Schwarzensee",
+            "DE": "Schwarzensee",
+            "FR": "Schwarzensee",
+            "IT": "Schwarzensee"
+        },
+        "area": 0.505,
+        "ave_depth": 27.1,
+        "max_depth": 54.0,
+        "elevation": 716,
+        "latitude": 47.7519,
+        "longitude": 13.4979,
+        "flags": [
+            "austrian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.013,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "goillet",
+        "name": {
+            "EN": "Lago Goillet",
+            "DE": "Lago Goillet",
+            "FR": "Lago Goillet",
+            "IT": "Lago Goillet"
+        },
+        "area": 0.472,
+        "ave_depth": "NA",
+        "max_depth": 37.0,
+        "elevation": 2516,
+        "latitude": 45.9294,
+        "longitude": 7.6654,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.012,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "teleccio",
+        "name": {
+            "EN": "Lago di Teleccio",
+            "DE": "Lago di Teleccio",
+            "FR": "Lago di Teleccio",
+            "IT": "Lago di Teleccio"
+        },
+        "area": 0.477,
+        "ave_depth": "NA",
+        "max_depth": "NA",
+        "elevation": 1924,
+        "latitude": 45.4884,
+        "longitude": 7.3685,
+        "flags": [
+            "italian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.023,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA",
+        "webcams": [
+            1701345675,
+            1415791621
+        ]
+    },
+    {
+        "key": "serraia",
+        "name": {
+            "EN": "Lago della Serraia",
+            "DE": "Lago della Serraia",
+            "FR": "Lac de Serraia",
+            "IT": "Lago della Serraia"
+        },
+        "area": 0.472,
+        "ave_depth": 7.1,
+        "max_depth": 18.0,
+        "elevation": 974,
+        "latitude": 46.1373,
+        "longitude": 11.2561,
+        "flags": [
+            "italian"
+        ],
+        "type": "Natural",
+        "simstrat": false,
+        "volume": 0.00314,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    },
+    {
+        "key": "trboje",
+        "name": {
+            "EN": "Lake Trboje",
+            "DE": "Trbojsko jezero",
+            "FR": "Trbojsko jezero",
+            "IT": "Trbojsko jezero"
+        },
+        "area": 0.71,
+        "ave_depth": "NA",
+        "max_depth": 17.0,
+        "elevation": 345,
+        "latitude": 46.197,
+        "longitude": 14.4071,
+        "flags": [
+            "slovenian"
+        ],
+        "type": "Artificial",
+        "simstrat": false,
+        "volume": 0.00903,
+        "residence_time": "NA",
+        "mixing_regime": "NA",
+        "geothermal_flux": "NA",
+        "trophic_state": "NA"
+    }
 ]
