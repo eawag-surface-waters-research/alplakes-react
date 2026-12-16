@@ -7,9 +7,10 @@ import Loading from "../../../components/loading/loading";
 import { robustOutliers, segmentedFit } from "../functions/smoothing";
 
 const GOOD_COLOR = "#1878b9";
-const FLAG_COLOR = "#9d9d9d";
+const SUSPECT_COLOR = "#49c8f3";
+const OUTLIER_COLOR = "#9d9d9d";
 const FIT_COLOR = "#c8442c";
-const MAX_UNCERTAINTY = 0.1;
+const MAX_UNCERTAINTY = 5;
 const MIN_FIT_OBSERVATIONS = 30;
 const MIN_FIT_SEGMENT = 10;
 const FIT_FRACTION = 0.1;
@@ -18,12 +19,9 @@ const FIT_MAX_GAP_DAYS = 63;
 
 const number = (value) => (Number.isFinite(value) ? value : false);
 
-const missionFlagged = (row) => row.qa !== "used" || row.quality_f !== 0;
+const isSuspect = (row) => row.qa !== "used" || row.quality_f !== 0;
 
-const uncertain = (row) => row.wse_u > MAX_UNCERTAINTY;
-
-const usable = (row) =>
-  Number.isFinite(row.wse) && !missionFlagged(row) && !uncertain(row);
+const usable = (row) => !(row.wse_u > MAX_UNCERTAINTY);
 
 class SwotLegend extends Component {
   render() {
@@ -36,13 +34,24 @@ class SwotLegend extends Component {
             {Translations.goodQuality[language]} ({counts.good})
           </div>
         </div>
-        {counts.flagged > 0 && (
+        {counts.suspect > 0 && (
           <div className="item">
-            <div className="cross" style={{ color: FLAG_COLOR }}>
+            <div
+              className="dot"
+              style={{ backgroundColor: SUSPECT_COLOR }}
+            ></div>
+            <div className="text">
+              {Translations.suspect[language]} ({counts.suspect})
+            </div>
+          </div>
+        )}
+        {counts.outliers > 0 && (
+          <div className="item">
+            <div className="cross" style={{ color: OUTLIER_COLOR }}>
               ✕
             </div>
             <div className="text">
-              {Translations.flagged[language]} ({counts.flagged})
+              {Translations.outlier[language]} ({counts.outliers})
             </div>
           </div>
         )}
@@ -65,6 +74,7 @@ class Swot extends Component {
     error: false,
     datum: false,
     fraction: FIT_FRACTION,
+    includeSuspect: true,
     fontSize: 12,
   };
 
@@ -78,6 +88,10 @@ class Swot extends Component {
 
   setFraction = (event) => {
     this.setState({ fraction: parseFloat(event.target.value) });
+  };
+
+  toggleSuspect = () => {
+    this.setState((state) => ({ includeSuspect: !state.includeSuspect }));
   };
 
   datumOptions = (data) => {
@@ -124,17 +138,27 @@ class Swot extends Component {
     return row.wse + row.geoid_hght - option.separation;
   };
 
-  plotData = (data, option, fraction) => {
+  series = (rows, option, color, label) => ({
+    x: rows.map((d) => new Date(d.time)),
+    y: rows.map((d) => this.convert(d, option)),
+    lines: false,
+    name: false,
+    lineColor: color,
+    tooltip: label,
+  });
+
+  plotData = (data, option, fraction, includeSuspect) => {
     const { language } = this.props;
-    const candidates = data.data
-      .filter(usable)
+    const rows = data.data
+      .filter((d) => Number.isFinite(d.wse))
+      .filter((d) => includeSuspect || !isSuspect(d))
       .sort((a, b) => new Date(a.time) - new Date(b.time));
+    const candidates = rows.filter(usable);
     const times = candidates.map((d) => new Date(d.time).getTime());
-    const values = candidates.map((d) => this.convert(d, option));
     var fit = false;
-    var outliers = new Set();
+    var rejected = new Set();
     if (candidates.length >= MIN_FIT_OBSERVATIONS) {
-      outliers = robustOutliers(
+      rejected = robustOutliers(
         times,
         candidates.map((d) => d.wse),
         fraction,
@@ -144,10 +168,10 @@ class Swot extends Component {
       const retained = Array.from(
         { length: times.length },
         (_, index) => index
-      ).filter((index) => !outliers.has(index));
+      ).filter((index) => !rejected.has(index));
       const curve = segmentedFit(
         times,
-        values,
+        candidates.map((d) => this.convert(d, option)),
         retained,
         fraction,
         FIT_MAX_GAP_DAYS,
@@ -155,30 +179,44 @@ class Swot extends Component {
       );
       if (curve.x.length > 0) fit = curve;
     }
-    const outlierRows = new Set([...outliers].map((i) => candidates[i]));
-    const good = candidates.filter((d) => !outlierRows.has(d));
-    const y = values.filter((v, i) => !outliers.has(i));
-    const flagged = data.data.filter((d) => !usable(d) || outlierRows.has(d));
-    const plot = [
-      {
-        x: good.map((d) => new Date(d.time)),
-        y,
-        lines: false,
-        name: false,
-        lineColor: GOOD_COLOR,
-        tooltip: Translations.goodQuality[language],
-      },
-    ];
-    if (flagged.length > 0) {
+    const accepted = candidates.filter((_, index) => !rejected.has(index));
+    const acceptedRows = new Set(accepted);
+    const good = accepted.filter((d) => !isSuspect(d));
+    const suspect = accepted.filter(isSuspect);
+    const outliers = rows.filter((d) => !acceptedRows.has(d));
+    const plot = [];
+    if (outliers.length > 0) {
       plot.push({
-        x: flagged.map((d) => new Date(d.time)),
-        y: flagged.map((d) => this.convert(d, option)),
+        ...this.series(
+          outliers,
+          option,
+          OUTLIER_COLOR,
+          Translations.outlier[language]
+        ),
         symbol: "cross",
-        lines: false,
-        name: false,
-        lineColor: FLAG_COLOR,
         lineWeight: 1.5,
-        tooltip: Translations.flagged[language],
+      });
+    }
+    if (suspect.length > 0) {
+      plot.push({
+        ...this.series(
+          suspect,
+          option,
+          SUSPECT_COLOR,
+          Translations.suspect[language]
+        ),
+        yError: suspect.map((d) => d.wse_u),
+      });
+    }
+    if (good.length > 0) {
+      plot.push({
+        ...this.series(
+          good,
+          option,
+          GOOD_COLOR,
+          Translations.goodQuality[language]
+        ),
+        yError: good.map((d) => d.wse_u),
       });
     }
     if (fit) {
@@ -192,12 +230,17 @@ class Swot extends Component {
         tooltip: Translations.trend[language],
       });
     }
+    const y = accepted.map((d) => this.convert(d, option));
     return {
       plot,
       fit,
-      yMin: Math.min(...y),
-      yMax: Math.max(...y),
-      counts: { good: good.length, flagged: flagged.length },
+      yMin: y.length > 0 ? Math.min(...y) : undefined,
+      yMax: y.length > 0 ? Math.max(...y) : undefined,
+      counts: {
+        good: good.length,
+        suspect: suspect.length,
+        outliers: outliers.length,
+      },
     };
   };
 
@@ -214,28 +257,30 @@ class Swot extends Component {
 
   render() {
     var { language, dark } = this.props;
-    var { data, error, datum, fraction, fontSize } = this.state;
+    var { data, error, datum, fraction, includeSuspect, fontSize } = this.state;
     if (error) return null;
     const description = {
       EN: (
         <div className="description">
           Lake surface elevation measured by the SWOT satellite mission. SWOT
           maps the full lake surface every few days, providing water levels for
-          lakes without a gauging station. Observations that the mission flags,
-          that are too uncertain, or that are rejected as outliers are marked
-          with a cross and left out of the axis scaling, so they may fall
-          outside the plot.
+          lakes without a gauging station. Light blue observations are less
+          reliable: the mission marks them as suspect, or the lake may have been
+          frozen. Vertical bars show the measurement uncertainty. Outliers are
+          marked with a cross and left out of the trend and the axis scaling, so
+          they may fall outside the plot.
         </div>
       ),
       DE: (
         <div className="description">
           Seespiegelhöhe, gemessen von der Satellitenmission SWOT. SWOT erfasst
           die gesamte Seeoberfläche alle paar Tage und liefert damit Wasserstände
-          für Seen ohne Messstation. Messungen, die von der Mission
-          gekennzeichnet werden, zu unsicher sind oder als Ausreisser verworfen
-          werden, sind mit einem Kreuz markiert und fliessen nicht in die
-          Achsenskalierung ein, sie können daher ausserhalb des Diagramms
-          liegen.
+          für Seen ohne Messstation. Hellblaue Messungen sind weniger
+          zuverlässig: Die Mission stuft sie als fraglich ein, oder der See
+          könnte gefroren gewesen sein. Vertikale Balken zeigen die
+          Messunsicherheit. Ausreisser sind mit einem Kreuz markiert und
+          fliessen weder in den Trend noch in die Achsenskalierung ein, sie
+          können daher ausserhalb des Diagramms liegen.
         </div>
       ),
       FR: (
@@ -243,9 +288,11 @@ class Swot extends Component {
           Altitude de la surface du lac mesurée par la mission satellitaire
           SWOT. SWOT cartographie l'ensemble de la surface du lac tous les
           quelques jours et fournit ainsi des niveaux d'eau pour les lacs sans
-          station de mesure. Les observations signalées par la mission, trop
-          incertaines ou rejetées comme aberrantes sont marquées d'une croix et
-          exclues de l'échelle de l'axe, elles peuvent donc sortir du graphique.
+          station de mesure. Les observations en bleu clair sont moins fiables :
+          la mission les considère comme douteuses, ou le lac était peut-être
+          gelé. Les barres verticales indiquent l'incertitude de mesure. Les
+          valeurs aberrantes sont marquées d'une croix et exclues de la tendance
+          et de l'échelle de l'axe, elles peuvent donc sortir du graphique.
         </div>
       ),
       IT: (
@@ -253,9 +300,11 @@ class Swot extends Component {
           Quota della superficie del lago misurata dalla missione satellitare
           SWOT. SWOT rileva l'intera superficie del lago ogni pochi giorni,
           fornendo livelli dell'acqua anche per i laghi senza stazione di
-          misura. Le osservazioni segnalate dalla missione, troppo incerte o
-          rifiutate come anomale sono contrassegnate da una croce ed escluse
-          dalla scala dell'asse, quindi possono cadere fuori dal grafico.
+          misura. Le osservazioni in azzurro sono meno affidabili: la missione
+          le considera dubbie, oppure il lago potrebbe essere stato ghiacciato.
+          Le barre verticali indicano l'incertezza di misura. I valori anomali
+          sono contrassegnati da una croce ed esclusi dalla tendenza e dalla
+          scala dell'asse, quindi possono cadere fuori dal grafico.
         </div>
       ),
     };
@@ -266,7 +315,7 @@ class Swot extends Component {
     if (data && datum) {
       const options = this.datumOptions(data);
       option = options.find((o) => o.key === datum);
-      const plotted = this.plotData(data, option, fraction);
+      const plotted = this.plotData(data, option, fraction, includeSuspect);
       counts = plotted.counts;
       fit = plotted.fit;
       display = {
@@ -337,6 +386,20 @@ class Swot extends Component {
                   </div>
                 )}
                 <div className="setting">
+                  <label className="switch" style={{ marginTop: 0 }}>
+                    <input
+                      type="checkbox"
+                      checked={includeSuspect}
+                      onChange={this.toggleSuspect}
+                      aria-label={Translations.includeSuspect[language]}
+                    />
+                    <span className="slider round"></span>
+                  </label>
+                  <div className="label">
+                    {Translations.includeSuspect[language]}
+                  </div>
+                </div>
+                <div className="setting">
                   <div className="label">
                     {Translations.smoothness[language]}
                     <Information
@@ -367,12 +430,12 @@ class Swot extends Component {
                   )}
                   <div>
                     <a
-                      href="https://podaac.jpl.nasa.gov/dataset/SWOT_L2_HR_LakeSP_D"
+                      href="https://www.earthdata.nasa.gov/data/catalog/pocloud-swot-l2-hr-lakesp-d-d"
                       alt="SWOT lake single pass product"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      SWOT L2 HR LakeSP ({data.lake_id})
+                      SWOT L2 HR LakeSP (Lake ID: {data.lake_id})
                     </a>
                   </div>
                 </div>

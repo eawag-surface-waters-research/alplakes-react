@@ -1,3 +1,7 @@
+// With fewer neighbours the fit passes almost exactly through each point, so ordinary scatter
+// is then rejected as outliers.
+const MIN_SPAN = 5;
+
 export const median = (values) => {
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
@@ -37,7 +41,7 @@ export const lowess = (x, y, fraction = 0.25) => {
   if (!n) return [];
   if (n === 1) return [y[0]];
 
-  const span = Math.min(n, Math.max(3, Math.ceil(n * fraction)));
+  const span = Math.min(n, Math.max(MIN_SPAN, Math.ceil(n * fraction)));
 
   return x.map((x0) => {
     const distances = x.map((value) => Math.abs(value - x0));

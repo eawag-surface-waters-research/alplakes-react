@@ -769,6 +769,12 @@ const addTooltip = (data, div, xAxis, yAxis, options) => {
             yu = data[idx].yaxis === "y2" ? options.y2Unit : options.yUnit;
           }
         }
+        if (
+          Array.isArray(data[idx].yError) &&
+          isNumeric(data[idx].yError[idy])
+        ) {
+          yval = `${yval} ± ${parseFloat(data[idx].yError[idy].toFixed(3))}`;
+        }
         var label = "";
         if ("tooltip" in data[idx]) {
           if (Array.isArray(data[idx].tooltip)) {
@@ -1106,10 +1112,34 @@ const plotConfidenceInterval = (g, data, xAxis, yAxis, curve = false) => {
   }
 };
 
+const plotErrorBars = (context, data, xAxis, yAxis) => {
+  context.save();
+  context.strokeStyle = data.lineColor;
+  context.globalAlpha = 0.4;
+  context.lineWidth = 1;
+  for (let j = 0; j < data.x.length; j++) {
+    if (!isNumeric(data.yError[j])) continue;
+    const px = xAxis[data.xaxis].ax(data.x[j]);
+    const lower = yAxis[data.yaxis].ax(data.y[j] - data.yError[j]);
+    const upper = yAxis[data.yaxis].ax(data.y[j] + data.yError[j]);
+    context.beginPath();
+    context.moveTo(px, lower);
+    context.lineTo(px, upper);
+    context.moveTo(px - 2, lower);
+    context.lineTo(px + 2, lower);
+    context.moveTo(px - 2, upper);
+    context.lineTo(px + 2, upper);
+    context.stroke();
+  }
+  context.restore();
+};
+
 const plotScatter = (context, data, xAxis, yAxis, options) => {
   context.clearRect(0, 0, options.canvasWidth, options.canvasHeight);
   for (var i = 0; i < data.length; i++) {
     if (data[i].scatter === false) continue;
+    if (Array.isArray(data[i].yError))
+      plotErrorBars(context, data[i], xAxis, yAxis);
     if ("lineWeight" in data[i]) {
       context.lineWidth = data[i].lineWeight;
     } else {

@@ -1085,11 +1085,23 @@
     "FR": "Détermine le nombre d'observations voisines utilisées dans chaque ajustement LOWESS local. Les valeurs faibles suivent de plus près les variations à court terme, les valeurs élevées donnent une courbe plus lisse.",
     "IT": "Determina quante osservazioni vicine sono usate in ogni adattamento LOWESS locale. Valori bassi seguono più da vicino le variazioni a breve termine, valori alti producono una curva più liscia."
   },
-  "flagged": {
-    "EN": "Flagged",
-    "DE": "Markiert",
-    "FR": "Signalée",
-    "IT": "Segnalata"
+  "outlier": {
+    "EN": "Outlier",
+    "DE": "Ausreisser",
+    "FR": "Valeur aberrante",
+    "IT": "Valore anomalo"
+  },
+  "suspect": {
+    "EN": "Suspect",
+    "DE": "Fraglich",
+    "FR": "Douteuse",
+    "IT": "Dubbia"
+  },
+  "includeSuspect": {
+    "EN": "Include suspect observations",
+    "DE": "Fragliche Messungen einbeziehen",
+    "FR": "Inclure les observations douteuses",
+    "IT": "Includi osservazioni dubbie"
   },
   "goodQuality": {
     "EN": "Good quality",
