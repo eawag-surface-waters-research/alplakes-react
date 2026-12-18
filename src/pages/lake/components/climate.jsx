@@ -117,6 +117,7 @@ class Climate extends Component {
       "https://www.nccs.admin.ch/nccs/en/home/climate-change-and-impacts/swiss-climate-change-scenarios/understanding-climate-change-scenarios.html";
     const url2 =
       "https://opendata.eawag.ch/dataset/the-vulnerability-of-lakes-along-an-altitudinal-gradient-to-climate-change";
+    const url3 = "https://eawag-surface-waters-research.github.io/ch2018/";
     const description = {
       EN: (
         <div className="description">
@@ -128,6 +129,10 @@ class Climate extends Component {
           and for more details about the project see{" "}
           <a href={url2} target="_blank" rel="noopener noreferrer">
             here
+          </a>
+          . For further analysis and to compare multiple lakes, visit the{" "}
+          <a href={url3} target="_blank" rel="noopener noreferrer">
+            CH2018 lake climate explorer
           </a>
           .
         </div>
@@ -144,6 +149,10 @@ class Climate extends Component {
           <a href={url2} target="_blank" rel="noopener noreferrer">
             hier
           </a>
+          . Weitere Analysen und einen Vergleich mehrerer Seen finden Sie im{" "}
+          <a href={url3} target="_blank" rel="noopener noreferrer">
+            CH2018 Seeklima-Explorer
+          </a>
           .
         </div>
       ),
@@ -159,6 +168,11 @@ class Climate extends Component {
           <a href={url2} target="_blank" rel="noopener noreferrer">
             ici
           </a>
+          . Pour des analyses plus approfondies et comparer plusieurs lacs,
+          consultez l'
+          <a href={url3} target="_blank" rel="noopener noreferrer">
+            explorateur climatique des lacs CH2018
+          </a>
           .
         </div>
       ),
@@ -173,6 +187,10 @@ class Climate extends Component {
           e per maggiori dettagli sul progetto si veda{" "}
           <a href={url2} target="_blank" rel="noopener noreferrer">
             qui
+          </a>
+          . Per ulteriori analisi e per confrontare più laghi, visitate l'
+          <a href={url3} target="_blank" rel="noopener noreferrer">
+            esploratore climatico dei laghi CH2018
           </a>
           .
         </div>
