@@ -1,4 +1,3 @@
-import re
 import math
 import requests
 
@@ -14,33 +13,6 @@ def make_bounds(shape, shape2, key):
     min_lat = min(coord[1] for coord in coordinates)
     max_lat = max(coord[1] for coord in coordinates)
     return [[min_lat, min_lon],[max_lat, max_lon]]
-
-def url_safe(string):
-    clean = [
-        {'b': "ä", 'a': "a"},
-        {'b': "ö", 'a': "o"},
-        {'b': "ü", 'a': "u"},
-        {'b': "è", 'a': "e"},
-        {'b': "é", 'a': "e"},
-        {'b': "à", 'a': "a"},
-        {'b': "ù", 'a': "u"},
-        {'b': "â", 'a': "a"},
-        {'b': "ê", 'a': "e"},
-        {'b': "î", 'a': "i"},
-        {'b': "ô", 'a': "o"},
-        {'b': "û", 'a': "u"},
-        {'b': "ç", 'a': "c"},
-        {'b': "ë", 'a': "e"},
-        {'b': "ï", 'a': "i"},
-        {'b': "ü", 'a': "u"},
-        {'b': "ì", 'a': "i"},
-        {'b': "ò", 'a': "o"},
-        {'b': "ó", 'a': "o"},
-    ]
-    for edit in clean:
-        string = string.replace(edit['b'], edit['a'])
-
-    return re.sub(r'[^a-zA-Z]', '', string).lower()
 
 def make_insitu(datalakes_ids, datasets, datalakes_parameters):
     insitu = []
@@ -71,7 +43,7 @@ def make_insitu(datalakes_ids, datasets, datalakes_parameters):
                 })
     return insitu
 
-def make_bathymetry(data, datalakes_lakes):
+def make_bathymetry(data, bathymetry_lakes):
     bathymetry = []
     if "datalakes_id" in data:
         if isinstance(data["datalakes_id"], list):
@@ -79,14 +51,13 @@ def make_bathymetry(data, datalakes_lakes):
         else:
             datalakes_ids = [data["datalakes_id"]]
         for i in datalakes_ids:
-            p = next(
-                (d for d in datalakes_lakes if "id" in d and d["id"] == i), None)
-            if p["morphology"]:
+            p = bathymetry_lakes.get(i)
+            if p is not None and p["has_hypsometry"]:
                 bathymetry.append({
-                    "url": "https://www.datalakes-eawag.ch/lakemorphology?{}_{}".format(url_safe(p["name"]), p["id"]),
-                    "source": "Datalakes",
-                    "format": "Hypsometric curve - JSON",
-                    "name": "Vector25",
+                    "url": "https://bathymetry.info/lake/{}/{}".format(p["id"], p["slug"]),
+                    "source": "bathymetry.info",
+                    "format": "JSON, CSV",
+                    "name": "Hypsometric curve",
                     "id": p["name"]
                 })
 

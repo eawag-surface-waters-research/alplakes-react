@@ -34,9 +34,12 @@ satellite = response.json()
 response = requests.get("https://eawagrs.s3.eu-central-1.amazonaws.com/alplakes/metadata/lakes.geojson")
 satellite_polygons = response.json()
 
+# Load Bathymetry Data (lake ids are the Datalakes ids)
+response = requests.get("https://bathymetry.info/data/catalogue.json")
+response.raise_for_status()
+bathymetry_lakes = {lake["id"]: lake for lake in response.json()["lakes"]}
+
 # Load Datalakes Data
-response = requests.get("https://api.datalakes-eawag.ch/selectiontables/lakes")
-datalakes_lakes = response.json()
 response = requests.get("https://api.datalakes-eawag.ch/datasets")
 datalakes_datasets = response.json()
 datalakes_datasets = sorted(datalakes_datasets, key=lambda d: d['maxdatetime'], reverse=True)
@@ -104,7 +107,7 @@ for lake in metadata:
             data["properties"]["parameters"][p] = lake[p]
     data["properties"]["bounds"] = func.make_bounds(shape, satellite_polygons, key)
     layers["bounds"] = data["properties"]["bounds"]
-    bathymetry = func.make_bathymetry(lake, datalakes_lakes)
+    bathymetry = func.make_bathymetry(lake, bathymetry_lakes)
     if len(bathymetry) > 0:
         data["properties"]["bathymetry"] = bathymetry
     data["properties"]["latitude"] = lake["latitude"]

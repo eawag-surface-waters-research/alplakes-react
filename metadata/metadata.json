@@ -3092,6 +3092,7 @@
         "elevation": 446.97,
         "latitude": 45.854,
         "longitude": 6.176,
+        "datalakes_id": 203,
         "current_temperature": true,
         "flags": [
             "french"
@@ -3165,6 +3166,7 @@
         "elevation": 231.5,
         "latitude": 45.742,
         "longitude": 5.862,
+        "datalakes_id": 204,
         "current_temperature": true,
         "flags": [
             "french"
@@ -3235,6 +3237,7 @@
         "elevation": 373,
         "latitude": 45.551,
         "longitude": 5.8,
+        "datalakes_id": 246,
         "flags": [
             "french"
         ],
@@ -3424,6 +3427,7 @@
         "elevation": 481,
         "latitude": 47.827,
         "longitude": 13.38,
+        "datalakes_id": 202,
         "ai_summary": true,
         "flags": [
             "austrian"
@@ -3453,6 +3457,7 @@
         "elevation": 423,
         "latitude": 47.868,
         "longitude": 13.796,
+        "datalakes_id": 216,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3481,6 +3486,7 @@
         "elevation": 469,
         "latitude": 47.88,
         "longitude": 13.55,
+        "datalakes_id": 205,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3510,6 +3516,7 @@
         "elevation": 554,
         "latitude": 46.58,
         "longitude": 13.93,
+        "datalakes_id": 206,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3540,6 +3547,7 @@
         "elevation": 664,
         "latitude": 47.8,
         "longitude": 13.28,
+        "datalakes_id": 207,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3568,6 +3576,7 @@
         "elevation": 538,
         "latitude": 47.75,
         "longitude": 13.39,
+        "datalakes_id": 208,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3596,6 +3605,7 @@
         "elevation": 503,
         "latitude": 47.99,
         "longitude": 13.09,
+        "datalakes_id": 209,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3621,6 +3631,7 @@
         "elevation": 553,
         "latitude": 47.91,
         "longitude": 13.307,
+        "datalakes_id": 211,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3649,6 +3660,7 @@
         "elevation": 503,
         "latitude": 47.983,
         "longitude": 13.122,
+        "datalakes_id": 212,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3677,6 +3689,7 @@
         "elevation": 588,
         "latitude": 46.794,
         "longitude": 13.584,
+        "datalakes_id": 213,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3708,6 +3721,7 @@
         "elevation": 503,
         "latitude": 47.964,
         "longitude": 13.087,
+        "datalakes_id": 214,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3736,6 +3750,7 @@
         "elevation": 501,
         "latitude": 46.666,
         "longitude": 13.956,
+        "datalakes_id": 215,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3765,6 +3780,7 @@
         "elevation": 505,
         "latitude": 47.912,
         "longitude": 13.169,
+        "datalakes_id": 217,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3793,6 +3809,7 @@
         "elevation": 439,
         "latitude": 46.627,
         "longitude": 14.11,
+        "datalakes_id": 218,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -3826,6 +3843,7 @@
         "elevation": 750,
         "latitude": 47.322,
         "longitude": 12.807,
+        "datalakes_id": 219,
         "current_temperature": true,
         "flags": [
             "austrian"
@@ -4068,6 +4086,7 @@
         "elevation": 198,
         "latitude": 46.022,
         "longitude": 9.266,
+        "datalakes_id": 221,
         "flags": [
             "italian"
         ],
@@ -4098,6 +4117,7 @@
         "elevation": 185,
         "latitude": 45.73,
         "longitude": 10.07,
+        "datalakes_id": 220,
         "flags": [
             "italian"
         ],
@@ -4183,6 +4203,7 @@
         "simstrat": false,
         "latitude": 47.4339,
         "longitude": 8.4976,
+        "datalakes_id": 149,
         "flags": [
             "swiss"
         ],
@@ -4330,6 +4351,7 @@
         "simstrat": false,
         "latitude": 46.9144,
         "longitude": 9.3772,
+        "datalakes_id": 253,
         "flags": [
             "swiss"
         ],
@@ -4414,6 +4436,7 @@
         "simstrat": false,
         "latitude": 47.1562,
         "longitude": 9.3764,
+        "datalakes_id": 141,
         "flags": [
             "swiss"
         ],
@@ -4456,6 +4479,7 @@
         "simstrat": false,
         "latitude": 46.836,
         "longitude": 9.0134,
+        "datalakes_id": 281,
         "flags": [
             "swiss"
         ],
@@ -4498,6 +4522,7 @@
         "simstrat": false,
         "latitude": 46.8199,
         "longitude": 9.8534,
+        "datalakes_id": 49,
         "flags": [
             "swiss"
         ],
@@ -4582,6 +4607,7 @@
         "simstrat": false,
         "latitude": 46.4049,
         "longitude": 10.0203,
+        "datalakes_id": 200,
         "flags": [
             "swiss"
         ],
@@ -4730,6 +4756,7 @@
         "simstrat": false,
         "latitude": 46.9653,
         "longitude": 7.3296,
+        "datalakes_id": 287,
         "flags": [
             "swiss"
         ],
@@ -4751,6 +4778,7 @@
         "simstrat": false,
         "latitude": 46.853,
         "longitude": 7.1654,
+        "datalakes_id": 146,
         "flags": [
             "swiss"
         ],
@@ -4835,6 +4863,7 @@
         "simstrat": false,
         "latitude": 46.6872,
         "longitude": 7.5205,
+        "datalakes_id": 114,
         "flags": [
             "swiss"
         ],
@@ -4940,6 +4969,7 @@
         "simstrat": false,
         "latitude": 46.7732,
         "longitude": 8.357,
+        "datalakes_id": 86,
         "flags": [
             "swiss"
         ],
@@ -5024,6 +5054,7 @@
         "simstrat": false,
         "latitude": 46.6458,
         "longitude": 8.4839,
+        "datalakes_id": 254,
         "flags": [
             "swiss"
         ],
@@ -5045,6 +5076,7 @@
         "simstrat": false,
         "latitude": 46.6155,
         "longitude": 8.3299,
+        "datalakes_id": 91,
         "flags": [
             "swiss"
         ],
@@ -5066,6 +5098,7 @@
         "simstrat": false,
         "latitude": 46.5853,
         "longitude": 8.3281,
+        "datalakes_id": 115,
         "flags": [
             "swiss"
         ],
@@ -5087,6 +5120,7 @@
         "simstrat": false,
         "latitude": 46.5661,
         "longitude": 8.3015,
+        "datalakes_id": 93,
         "flags": [
             "swiss"
         ],
@@ -5129,6 +5163,7 @@
         "simstrat": false,
         "latitude": 46.6315,
         "longitude": 8.7628,
+        "datalakes_id": 279,
         "flags": [
             "swiss"
         ],
@@ -5150,6 +5185,7 @@
         "simstrat": false,
         "latitude": 46.6272,
         "longitude": 8.7135,
+        "datalakes_id": 277,
         "flags": [
             "swiss"
         ],
@@ -5171,6 +5207,7 @@
         "simstrat": false,
         "latitude": 46.5754,
         "longitude": 8.795,
+        "datalakes_id": 280,
         "flags": [
             "swiss"
         ],
@@ -5213,6 +5250,7 @@
         "simstrat": false,
         "latitude": 46.569,
         "longitude": 9.1019,
+        "datalakes_id": 288,
         "flags": [
             "swiss"
         ],
@@ -5234,6 +5272,7 @@
         "simstrat": false,
         "latitude": 46.568,
         "longitude": 8.9776,
+        "datalakes_id": 274,
         "flags": [
             "swiss"
         ],
@@ -5255,6 +5294,7 @@
         "simstrat": false,
         "latitude": 46.5668,
         "longitude": 9.3686,
+        "datalakes_id": 286,
         "flags": [
             "swiss"
         ],
@@ -5276,6 +5316,7 @@
         "simstrat": false,
         "latitude": 46.4233,
         "longitude": 7.0502,
+        "datalakes_id": 32,
         "flags": [
             "swiss"
         ],
@@ -5381,6 +5422,7 @@
         "simstrat": false,
         "latitude": 46.3889,
         "longitude": 7.217,
+        "datalakes_id": 68,
         "flags": [
             "swiss"
         ],
@@ -5444,6 +5486,7 @@
         "simstrat": false,
         "latitude": 46.3866,
         "longitude": 7.406,
+        "datalakes_id": 97,
         "flags": [
             "swiss"
         ],
@@ -5486,6 +5529,7 @@
         "simstrat": false,
         "latitude": 46.3507,
         "longitude": 7.4303,
+        "datalakes_id": 262,
         "flags": [
             "swiss"
         ],
@@ -5507,6 +5551,7 @@
         "simstrat": false,
         "latitude": 46.5431,
         "longitude": 8.2574,
+        "datalakes_id": 112,
         "flags": [
             "swiss"
         ],
@@ -5528,6 +5573,7 @@
         "simstrat": false,
         "latitude": 46.375,
         "longitude": 8.0028,
+        "datalakes_id": 252,
         "flags": [
             "swiss"
         ],
@@ -5549,6 +5595,7 @@
         "simstrat": false,
         "latitude": 46.5619,
         "longitude": 8.5412,
+        "datalakes_id": 270,
         "flags": [
             "swiss"
         ],
@@ -5591,6 +5638,7 @@
         "simstrat": false,
         "latitude": 46.5526,
         "longitude": 8.298,
+        "datalakes_id": 125,
         "flags": [
             "swiss"
         ],
@@ -5654,6 +5702,7 @@
         "simstrat": false,
         "latitude": 46.455,
         "longitude": 8.501,
+        "datalakes_id": 271,
         "flags": [
             "swiss"
         ],
@@ -5696,6 +5745,7 @@
         "simstrat": false,
         "latitude": 46.4456,
         "longitude": 8.5166,
+        "datalakes_id": 275,
         "flags": [
             "swiss"
         ],
@@ -5780,6 +5830,7 @@
         "simstrat": false,
         "latitude": 46.5629,
         "longitude": 8.5995,
+        "datalakes_id": 273,
         "flags": [
             "swiss"
         ],
@@ -5801,6 +5852,7 @@
         "simstrat": false,
         "latitude": 46.5404,
         "longitude": 8.6903,
+        "datalakes_id": 21,
         "flags": [
             "swiss"
         ],
@@ -5822,6 +5874,7 @@
         "simstrat": false,
         "latitude": 46.4777,
         "longitude": 8.5686,
+        "datalakes_id": 272,
         "flags": [
             "swiss"
         ],
@@ -5843,6 +5896,7 @@
         "simstrat": false,
         "latitude": 46.4793,
         "longitude": 8.7204,
+        "datalakes_id": 268,
         "flags": [
             "swiss"
         ],
@@ -5864,6 +5918,7 @@
         "simstrat": false,
         "latitude": 46.4647,
         "longitude": 8.6486,
+        "datalakes_id": 276,
         "flags": [
             "swiss"
         ],
@@ -5970,6 +6025,7 @@
         "simstrat": false,
         "latitude": 46.4505,
         "longitude": 9.1887,
+        "datalakes_id": 269,
         "flags": [
             "swiss"
         ],
@@ -5991,6 +6047,7 @@
         "simstrat": false,
         "latitude": 46.5005,
         "longitude": 9.6363,
+        "datalakes_id": 278,
         "flags": [
             "swiss"
         ],
@@ -6033,6 +6090,7 @@
         "simstrat": false,
         "latitude": 46.3284,
         "longitude": 9.6479,
+        "datalakes_id": 282,
         "flags": [
             "swiss"
         ],
@@ -6117,6 +6175,7 @@
         "simstrat": false,
         "latitude": 46.1407,
         "longitude": 6.9586,
+        "datalakes_id": 261,
         "flags": [
             "swiss"
         ],
@@ -6138,6 +6197,7 @@
         "simstrat": false,
         "latitude": 46.0799,
         "longitude": 6.9165,
+        "datalakes_id": 256,
         "flags": [
             "swiss"
         ],
@@ -6159,6 +6219,7 @@
         "simstrat": false,
         "latitude": 46.0615,
         "longitude": 6.8896,
+        "datalakes_id": 266,
         "flags": [
             "swiss"
         ],
@@ -6201,6 +6262,7 @@
         "simstrat": false,
         "latitude": 46.1787,
         "longitude": 7.0939,
+        "datalakes_id": 267,
         "flags": [
             "swiss"
         ],
@@ -6222,6 +6284,7 @@
         "simstrat": false,
         "latitude": 46.1079,
         "longitude": 7.3236,
+        "datalakes_id": 257,
         "flags": [
             "swiss"
         ],
@@ -6285,6 +6348,7 @@
         "simstrat": false,
         "latitude": 46.2573,
         "longitude": 7.6319,
+        "datalakes_id": 255,
         "flags": [
             "swiss"
         ],
@@ -6306,6 +6370,7 @@
         "simstrat": false,
         "latitude": 46.1285,
         "longitude": 7.5708,
+        "datalakes_id": 259,
         "flags": [
             "swiss"
         ],
@@ -6327,6 +6392,7 @@
         "simstrat": false,
         "latitude": 46.0567,
         "longitude": 7.4,
+        "datalakes_id": 264,
         "flags": [
             "swiss"
         ],
@@ -6369,6 +6435,7 @@
         "simstrat": false,
         "latitude": 46.0378,
         "longitude": 7.9607,
+        "datalakes_id": 284,
         "flags": [
             "swiss"
         ],
@@ -6411,6 +6478,7 @@
         "simstrat": false,
         "latitude": 46.212,
         "longitude": 8.8528,
+        "datalakes_id": 13,
         "flags": [
             "swiss"
         ],
@@ -6495,6 +6563,7 @@
         "simstrat": false,
         "latitude": 45.9191,
         "longitude": 7.1986,
+        "datalakes_id": 265,
         "flags": [
             "swiss"
         ],
@@ -6516,6 +6585,7 @@
         "simstrat": false,
         "latitude": 45.9785,
         "longitude": 7.3534,
+        "datalakes_id": 258,
         "flags": [
             "swiss"
         ],
@@ -6579,6 +6649,7 @@
         "simstrat": false,
         "latitude": 47.09,
         "longitude": 8.9183,
+        "datalakes_id": 43,
         "flags": [
             "swiss"
         ],
@@ -6621,6 +6692,7 @@
         "simstrat": false,
         "latitude": 46.8636,
         "longitude": 9.0271,
+        "datalakes_id": 283,
         "flags": [
             "swiss"
         ],
@@ -6642,6 +6714,7 @@
         "simstrat": false,
         "latitude": 46.67,
         "longitude": 10.1567,
+        "datalakes_id": 285,
         "flags": [
             "swiss"
         ],
