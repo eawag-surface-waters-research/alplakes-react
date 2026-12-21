@@ -139,6 +139,10 @@ for lake in metadata:
     if 'mapHide' in lake and lake['mapHide']:
         home['mapHide'] = True
 
+    # Key lakes get priority for labels on the home map
+    if lake.get('keyLake'):
+        home['keyLake'] = True
+
     # Countries
     if "flags" in lake:
         countries = []

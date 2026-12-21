@@ -1,6 +1,7 @@
 [
     {
         "key": "geneva",
+        "keyLake": true,
         "simstrat_da": {
             "geneva": {
                 "default_run": "geneva",
@@ -348,6 +349,7 @@
     },
     {
         "key": "greifensee",
+        "keyLake": true,
         "simstrat_da": {
             "greifensee": {
                 "default_run": "greifensee",
@@ -430,6 +432,7 @@
     },
     {
         "key": "garda",
+        "keyLake": true,
         "name": {
             "EN": "Lake Garda",
             "DE": "Gardasee",
@@ -1057,6 +1060,7 @@
     },
     {
         "key": "constance",
+        "keyLake": true,
         "name": {
             "EN": "Lake Constance",
             "DE": "Bodensee",
@@ -3246,6 +3250,7 @@
     },
     {
         "key": "bled",
+        "keyLake": true,
         "name": {
             "EN": "Lake Bled",
             "DE": "Bleder See",
@@ -3406,6 +3411,7 @@
     },
     {
         "key": "mondsee",
+        "keyLake": true,
         "name": {
             "EN": "Mondsee",
             "DE": "Mondsee",

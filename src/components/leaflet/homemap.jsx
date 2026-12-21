@@ -11,6 +11,24 @@ import "./css/leaflet.css";
 const expandSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>`;
 const collapseSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>`;
 
+// Must match .temperature-label in App.css
+const LABEL = {
+  nameFont: "14px Mona_Sans",
+  namePadding: 16,
+  valueFont: "600 14px DM_Sans",
+  valuePadding: 8,
+  height: 32,
+  gap: 4,
+};
+// Extra space (px) required around lakes that are not a favorite, a key lake or
+// a lake with a forecast. Increase to show fewer labels.
+const MINOR_LAKE_MARGIN = { x: 60, y: 35 };
+const labelContext = document.createElement("canvas").getContext("2d");
+const textWidth = (text, font) => {
+  labelContext.font = `${font}, Arial, sans-serif`;
+  return labelContext.measureText(text).width;
+};
+
 class MapLegend extends Component {
   render() {
     return (
@@ -78,7 +96,6 @@ class HomeMap extends Component {
     maxZoom: 13,
     measurements: false,
     today: true,
-    hasZoomed: false,
   };
   setDay = (event) => {
     const { days, measurements } = this.state;
@@ -86,6 +103,7 @@ class HomeMap extends Component {
     this.removeLabels();
     this.plotPolygons(day, this.state.min, this.state.max);
     this.plotLabels(day);
+    this.displayLabels();
     const today = day === days[0];
     if (today) {
       if (!this.map.hasLayer(this.insitu) && measurements) {
@@ -153,62 +171,80 @@ class HomeMap extends Component {
       }
     }
   };
+  isMajor = (lake) => {
+    const { favorites = [] } = this.props;
+    return Boolean(
+      favorites.includes(lake.key) || lake.keyLake || lake.summary
+    );
+  };
+  // Favorites, then key lakes, then lakes with a forecast, then largest first
+  labelPriority = (list) => {
+    const { favorites = [] } = this.props;
+    const rank = (lake) => [
+      favorites.includes(lake.key) ? 1 : 0,
+      lake.keyLake ? 1 : 0,
+      lake.summary ? 1 : 0,
+      lake.area,
+    ];
+    return list
+      .map((lake) => ({ lake, rank: rank(lake) }))
+      .sort((a, b) => {
+        const i = a.rank.findIndex((value, index) => value !== b.rank[index]);
+        return i === -1 ? 0 : b.rank[i] - a.rank[i];
+      })
+      .map(({ lake }) => lake);
+  };
   plotLabels = (day) => {
     var { list, language } = this.props;
-    var zoom = this.map.getZoom();
+    this.labels = [];
     for (let lake of list) {
       if (!lake.mapHide && !lake.filter) {
-        let value =
+        const name = lake.name[language];
+        const value =
           lake.summary &&
           typeof lake.summary[day] === "number" &&
-          !isNaN(lake.summary[day]);
-        this.labels[lake.key].marker = L.marker(
-          [lake.latitude, lake.longitude],
-          {
-            icon: L.divIcon({
-              className: "leaflet-mouse-marker",
-              iconAnchor: [0, 0],
-              iconSize: [0, 0],
-            }),
-          }
-        )
-          .bindTooltip(
-            `<a class="temperature-label${value ? "" : " empty"}" href="/${
-              lake.key
-            }" title='${Translations.click[language]}'><div class="name">${
-              lake.name[language]
-            }</div>${
-              value ? `<div class="value">${lake.summary[day]}°</div>` : ""
-            }</a>`,
-            {
-              id: lake.key,
-              permanent: true,
-              direction: "top",
-              offset: L.point(0, 0),
-              opacity: 1,
-            }
-          )
-          .on("click", function () {
-            window.location.href = "/" + lake.key;
-          });
+          !isNaN(lake.summary[day])
+            ? `${lake.summary[day]}°`
+            : "";
+        const html = `<a class="temperature-label${
+          value ? "" : " empty"
+        }" href="/${lake.key}" title='${
+          Translations.click[language]
+        }'><div class="name">${name}</div>${
+          value ? `<div class="value">${value}</div>` : ""
+        }</a>`;
+        const label = { lake, name, value, html };
+        const onClick = () => {
+          window.location.href = "/" + lake.key;
+        };
+
+        label.marker = L.marker([lake.latitude, lake.longitude], {
+          icon: L.divIcon({
+            className: "leaflet-mouse-marker",
+            iconAnchor: [0, 0],
+            iconSize: [0, 0],
+          }),
+        })
+          .bindTooltip(html, {
+            id: lake.key,
+            permanent: true,
+            direction: "top",
+            offset: L.point(0, 0),
+            opacity: 1,
+          })
+          .on("click", onClick);
 
         if (lake.geometry === false) {
-          this.labels[lake.key].dotTooltipHTML = `<a class="temperature-label${value ? "" : " empty"}" href="/${lake.key}" title='${Translations.click[language]}'><div class="name">${lake.name[language]}</div>${value ? `<div class="value">${lake.summary[day]}°</div>` : ""}</a>`;
-          this.labels[lake.key].dot = L.marker([lake.latitude, lake.longitude], {
+          label.dot = L.marker([lake.latitude, lake.longitude], {
             icon: L.divIcon({
               className: "lake-dot-marker",
               html: "<div></div>",
               iconSize: [14, 14],
               iconAnchor: [7, 7],
             }),
-          }).on("click", function () {
-            window.location.href = "/" + lake.key;
-          });
+          }).on("click", onClick);
         }
-
-        if (zoom >= this.labels[lake.key].zoom) {
-          this.labels[lake.key].marker.addTo(this.map);
-        }
+        this.labels.push(label);
       }
     }
   };
@@ -283,134 +319,81 @@ class HomeMap extends Component {
       });
     }
   };
-  boxCoords = (latitude, longitude, width, height, zoom) => {
-    var point = this.map.project([latitude, longitude], zoom);
-    var box = {
-      top: point.y + height,
-      bottom: point.y,
-      left: point.x - width / 2,
-      right: point.x + width / 2,
-    };
-    return box;
+  labelWidth = ({ name, value }) => {
+    let width = textWidth(name, LABEL.nameFont) + LABEL.namePadding;
+    if (value) {
+      width += textWidth(value, LABEL.valueFont) + LABEL.valuePadding;
+    }
+    return width + LABEL.gap;
   };
-  labelClustering = (list) => {
-    const { minZoom, maxZoom } = this.state;
-    const levels = {};
-    const labels = {};
-    for (let z = minZoom; z <= maxZoom; z++) {
-      levels[z] = new Set();
-    }
-    const boxes = {};
-    for (let lake of list) {
-      boxes[lake.key] = {};
-      for (let z = minZoom; z <= maxZoom; z++) {
-        boxes[lake.key][z] = this.boxCoords(
-          lake.latitude,
-          lake.longitude,
-          200,
-          50,
-          z
-        );
+  // Place labels in priority order, skipping any that overlap one already placed
+  visibleLabels = (zoom) => {
+    const labels = new Map(this.labels.map((label) => [label.lake, label]));
+    const placed = [];
+    const visible = new Set();
+    for (const lake of this.labelPriority([...labels.keys()])) {
+      const label = labels.get(lake);
+      const { x, y } = this.map.project([lake.latitude, lake.longitude], zoom);
+      const width = this.labelWidth(label);
+      const margin = this.isMajor(lake) ? { x: 0, y: 0 } : MINOR_LAKE_MARGIN;
+      const overlaps = placed.some(
+        (p) =>
+          Math.abs(p.x - x) < (p.width + width) / 2 + margin.x &&
+          Math.abs(p.y - y) < LABEL.height + margin.y
+      );
+      if (!overlaps) {
+        placed.push({ x, y, width });
+        visible.add(label);
       }
     }
-    for (let z = minZoom; z <= maxZoom; z++) {
-      for (let lake of list) {
-        if (levels[z].has(lake.key)) continue;
-        if (!(lake.key in labels)) {
-          labels[lake.key] = { zoom: z };
-        }
-        for (let other of list) {
-          if (lake.key === other.key || levels[z].has(other.key)) continue;
-          let lastConflictZoom = null;
-          for (let zi = z; zi <= maxZoom; zi++) {
-            const boxA = boxes[lake.key][zi];
-            const boxB = boxes[other.key][zi];
-            const intersects =
-              boxB.left < boxA.right &&
-              boxB.right > boxA.left &&
-              boxB.bottom < boxA.top &&
-              boxB.top > boxA.bottom;
-            if (intersects) {
-              lastConflictZoom = zi;
-            } else {
-              break;
-            }
-          }
-          if (lastConflictZoom !== null) {
-            for (let j = z; j <= lastConflictZoom; j++) {
-              levels[j].add(other.key);
-            }
-          }
-        }
-      }
-    }
-    for (let lake of list) {
-      if (!(lake.key in labels)) {
-        labels[lake.key] = { zoom: 14 };
-      }
-    }
-    return labels;
+    return visible;
   };
   displayLabels = () => {
-    if (!this.state.hasZoomed) {
-      this.setState({ hasZoomed: true });
-    }
-    var zoom = this.map.getZoom();
-    var dotSize = Math.round(6 + (zoom - 6) * (10 - 4) / (13 - 6));
-    var showDots = zoom >= 9;
-    Object.values(this.labels).map((m) => {
-      if (m.marker) {
-        if (zoom < m.zoom) {
-          m.marker.remove();
-          if (m.dot) {
-            if (showDots) {
-              m.dot.setIcon(L.divIcon({
-                className: "lake-dot-marker",
-                html: `<div style="width:${dotSize}px;height:${dotSize}px"></div>`,
-                iconSize: [dotSize, dotSize],
-                iconAnchor: [dotSize / 2, dotSize / 2],
-              }));
-              if (!m.dot.getTooltip()) {
-                m.dot.bindTooltip(m.dotTooltipHTML, { direction: "top", offset: L.point(0, 0), opacity: 1 });
-              }
-              m.dot.addTo(this.map);
-            } else {
-              m.dot.remove();
-            }
-          }
-        } else {
-          m.marker.addTo(this.map);
-          if (m.dot) {
-            if (m.dot.getTooltip()) m.dot.unbindTooltip();
-            if (showDots) {
-              m.dot.setIcon(L.divIcon({
-                className: "lake-dot-marker",
-                html: `<div style="width:${dotSize}px;height:${dotSize}px"></div>`,
-                iconSize: [dotSize, dotSize],
-                iconAnchor: [dotSize / 2, dotSize / 2],
-              }));
-              m.dot.addTo(this.map);
-            } else {
-              m.dot.remove();
-            }
-          }
-        }
+    if (this.labels.length === 0) return;
+    const zoom = this.map.getZoom();
+    const visible = this.visibleLabels(zoom);
+    const dotSize = Math.round(6 + ((zoom - 6) * (10 - 4)) / (13 - 6));
+    const showDots = zoom >= 9;
+    for (const label of this.labels) {
+      const { marker, dot, html } = label;
+      const show = visible.has(label);
+      if (show) {
+        marker.addTo(this.map);
+      } else {
+        marker.remove();
       }
-      return m;
-    });
+      if (!dot) continue;
+      if (!showDots) {
+        dot.remove();
+        continue;
+      }
+      dot.setIcon(
+        L.divIcon({
+          className: "lake-dot-marker",
+          html: `<div style="width:${dotSize}px;height:${dotSize}px"></div>`,
+          iconSize: [dotSize, dotSize],
+          iconAnchor: [dotSize / 2, dotSize / 2],
+        })
+      );
+      // Lakes without a visible label show it when hovering over the dot
+      if (show) {
+        dot.unbindTooltip();
+      } else if (!dot.getTooltip()) {
+        dot.bindTooltip(html, {
+          direction: "top",
+          offset: L.point(0, 0),
+          opacity: 1,
+        });
+      }
+      dot.addTo(this.map);
+    }
   };
   removeLabels = () => {
-    Object.values(this.labels).map((m) => {
-      if (m.marker) {
-        m.marker.remove();
-        m.marker = false;
-      }
-      if (m.dot) {
-        m.dot.remove();
-        m.dot = false;
-      }
-      return m;
-    });
+    for (const { marker, dot } of this.labels) {
+      marker.remove();
+      if (dot) dot.remove();
+    }
+    this.labels = [];
   };
   componentDidUpdate(prevProps) {
     var { day } = this.state;
@@ -424,14 +407,15 @@ class HomeMap extends Component {
       this.plotInsitu(insitu);
       this.map.fitBounds(this.polygons.getBounds());
       this.setState({ day, days });
-      this.labels = this.labelClustering(list);
       this.plotLabels(day);
+      this.displayLabels();
       var map = this.map;
       map.on("zoomend", this.displayLabels);
       this.plot = false;
     } else if (prevProps.language !== this.props.language) {
       this.removeLabels();
       this.plotLabels(day);
+      this.displayLabels();
     } else if (prevProps.filterSignature !== this.props.filterSignature) {
       this.removeLabels();
       this.plotPolygons(day);
@@ -490,8 +474,15 @@ class HomeMap extends Component {
     }).addTo(this.map);
     this.polygons = L.featureGroup().addTo(this.map);
     this.insitu = L.featureGroup();
-    this.labels = {};
+    this.labels = [];
     this.plot = true;
+    // Label widths are only correct once the fonts have loaded
+    Promise.all([
+      document.fonts.load(LABEL.nameFont),
+      document.fonts.load(LABEL.valueFont),
+    ])
+      .then(() => this.displayLabels())
+      .catch(() => {});
     if ("setBounds" in this.props) {
       var { setBounds } = this.props;
       this.map.on("zoomend", function (e) {
@@ -504,6 +495,7 @@ class HomeMap extends Component {
   }
 
   componentWillUnmount() {
+    this.labels = [];
     this.map.off();
     this.map.remove();
   }

@@ -577,6 +577,7 @@ class Home extends Component {
             <div className={`home-map${fullscreen ? " map-fullscreen" : " hide"}`}>
               <HomeMap
                 list={list}
+                favorites={favorites}
                 filterSignature={filterSignature}
                 insitu={insitu}
                 days={days}
